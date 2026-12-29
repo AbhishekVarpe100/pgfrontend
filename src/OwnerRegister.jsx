@@ -1,22 +1,16 @@
 
-import React, { useEffect, useRef, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 function OwnerRegister() {
-  const navigate = useNavigate();
-
   const [showTerms, setShowTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
+
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-
-  const termsModalRef = useRef(null);
-  const termsCloseRef = useRef(null);
-  const termsCheckboxRef = useRef(null);
-  const redirectTimerRef = useRef(null);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -50,14 +44,7 @@ function OwnerRegister() {
     propertyCount >= 1 &&
     propertyCount <= 1000;
 
-  useEffect(() => {
-    return () => {
-      if (redirectTimerRef.current) {
-        clearTimeout(redirectTimerRef.current);
-      }
-    };
-  }, []);
-
+  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -88,6 +75,7 @@ function OwnerRegister() {
     setSuccessMessage("");
   };
 
+  // Validate form
   const validateForm = () => {
     const newErrors = {};
 
@@ -160,50 +148,11 @@ function OwnerRegister() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Terms modal accessibility
-  useEffect(() => {
-    if (!showTerms) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    termsCloseRef.current?.focus();
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setShowTerms(false);
-      }
-
-      if (e.key === "Tab" && termsModalRef.current) {
-        const elements =
-          termsModalRef.current.querySelectorAll(
-            'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          );
-
-        const first = elements[0];
-        const last = elements[elements.length - 1];
-
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-      termsCheckboxRef.current?.focus();
-    };
-  }, [showTerms]);
-
+  // Submit registration to Node.js API
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
 
     setApiError("");
     setSuccessMessage("");
@@ -220,19 +169,23 @@ function OwnerRegister() {
 
       const payload = {
         ...registrationData,
+
         fullName: registrationData.fullName.trim(),
+        mobile: registrationData.mobile.trim(),
         pgName: registrationData.pgName.trim(),
         city: registrationData.city.trim(),
         address: registrationData.address.trim(),
+
         numberOfProperties: Number(
           registrationData.numberOfProperties
         ),
+
         acceptedTerms: true,
         termsVersion: "1.0",
       };
 
       const response = await axios.post(
-        "/api/auth/owner/register",
+        "http://localhost:3000/api/auth/owner/register",
         payload,
         {
           timeout: 15000,
@@ -243,40 +196,31 @@ function OwnerRegister() {
         }
       );
 
-      setSuccessMessage(
-        response.data?.message ||
+      if (response.data?.success) {
+        setSuccessMessage(
+          response.data.message ||
           "Your owner account has been created successfully."
-      );
-
-      setFormData({
-        fullName: "",
-        mobile: "",
-        pgName: "",
-        propertyType: "",
-        numberOfProperties: "1",
-        city: "",
-        address: "",
-        password: "",
-        confirmPassword: "",
-      });
-
-      setAgreeTerms(false);
-
-      redirectTimerRef.current = setTimeout(() => {
-        navigate("/owner/dashboard");
-      }, 1200);
-
-    } catch (error) {
-      if (error.code === "ECONNABORTED") {
-        setApiError("Request timed out. Please try again.");
-      } else if (!error.response) {
-        setApiError(
-          "Unable to connect to the server. Please check your internet connection."
         );
       } else {
         setApiError(
+          response.data?.message ||
+          "Unable to create your account."
+        );
+      }
+
+    } catch (error) {
+      if (error.response) {
+        setApiError(
           error.response.data?.message ||
-            "Registration failed. Please check your details and try again."
+          "Registration failed. Please try again."
+        );
+      } else if (error.request) {
+        setApiError(
+          "Unable to connect to the server. Please check your connection and try again."
+        );
+      } else {
+        setApiError(
+          error.message || "Something went wrong."
         );
       }
     } finally {
@@ -284,6 +228,7 @@ function OwnerRegister() {
     }
   };
 
+  // Input styling
   const inputClass = (field) =>
     `w-full rounded-xl border px-4 py-3 outline-none transition-all duration-300 ${
       errors[field]
@@ -296,7 +241,7 @@ function OwnerRegister() {
 
   const ErrorText = ({ name }) =>
     errors[name] ? (
-      <p className="mt-1.5 animate-fade-in text-xs text-red-600" role="alert">
+      <p className="mt-1.5 text-xs text-red-600" role="alert">
         {errors[name]}
       </p>
     ) : null;
@@ -306,14 +251,8 @@ function OwnerRegister() {
 
       <style>{`
         @keyframes fadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(25px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          from { opacity: 0; transform: translateY(25px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeIn {
@@ -322,14 +261,8 @@ function OwnerRegister() {
         }
 
         @keyframes scaleIn {
-          from {
-            opacity: 0;
-            transform: scale(0.94);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
+          from { opacity: 0; transform: scale(0.94); }
+          to { opacity: 1; transform: scale(1); }
         }
 
         @keyframes float {
@@ -338,14 +271,8 @@ function OwnerRegister() {
         }
 
         @keyframes modalIn {
-          from {
-            opacity: 0;
-            transform: translateY(20px) scale(0.97);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
+          from { opacity: 0; transform: translateY(20px) scale(0.97); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .animate-fade-up {
@@ -368,11 +295,6 @@ function OwnerRegister() {
           animation: modalIn 0.3s ease-out both;
         }
 
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        .delay-400 { animation-delay: 400ms; }
-
         @media (prefers-reduced-motion: reduce) {
           .owner-page *,
           .owner-page *::before,
@@ -380,20 +302,19 @@ function OwnerRegister() {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
           }
         }
       `}</style>
 
       <div className="mx-auto max-w-3xl">
 
-        {/* Back to Home */}
+        {/* Back Button */}
         <div className="mb-7 animate-fade-in">
           <Link
             to="/get-started"
-            className="group inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-gray-600 transition-all duration-300 hover:bg-white hover:text-blue-600 hover:shadow-md"
+            className="group inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-gray-600 transition hover:bg-white hover:text-blue-600 hover:shadow-md"
           >
-            <span className="transition-transform duration-300 group-hover:-translate-x-1">
+            <span className="transition-transform group-hover:-translate-x-1">
               ←
             </span>
             Go back
@@ -417,20 +338,15 @@ function OwnerRegister() {
         </div>
 
         {/* Form Card */}
-        <div className="animate-scale-in rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-200/60 transition-shadow duration-500 hover:shadow-2xl sm:p-8">
+        <div className="animate-scale-in rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-200/60 sm:p-8">
 
           <form onSubmit={handleSubmit} noValidate>
 
-            {/* Personal Details */}
-            <div className="animate-fade-up delay-100 mb-8">
-              <div className="mb-5">
-                <h2 className="text-lg font-bold text-gray-900">
-                  Personal Information
-                </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  Enter the details of the PG owner.
-                </p>
-              </div>
+            {/* Personal Information */}
+            <div className="mb-8">
+              <h2 className="mb-5 text-lg font-bold text-gray-900">
+                Personal Information
+              </h2>
 
               <div className="grid gap-5 sm:grid-cols-2">
 
@@ -450,12 +366,9 @@ function OwnerRegister() {
                     onChange={handleChange}
                     className={inputClass("fullName")}
                     aria-invalid={!!errors.fullName}
-                    aria-describedby="fullName-error"
                   />
 
-                  <div id="fullName-error">
-                    <ErrorText name="fullName" />
-                  </div>
+                  <ErrorText name="fullName" />
                 </div>
 
                 <div className="sm:col-span-2">
@@ -463,7 +376,9 @@ function OwnerRegister() {
                     Mobile Number *
                   </label>
 
-                  <div className="flex overflow-hidden rounded-xl border border-gray-200 transition-all duration-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+                  <div className={`flex overflow-hidden rounded-xl border focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 ${
+                    errors.mobile ? "border-red-400" : "border-gray-200"
+                  }`}>
                     <span className="flex items-center border-r border-gray-200 bg-gray-50 px-4 text-sm font-semibold text-gray-600">
                       +91
                     </span>
@@ -480,58 +395,40 @@ function OwnerRegister() {
                       onChange={handleChange}
                       className="w-full px-4 py-3 outline-none"
                       aria-invalid={!!errors.mobile}
-                      aria-describedby="mobile-error"
                     />
 
                     {mobileValid && (
-                      <span className="animate-fade-in flex items-center pr-4 text-green-600">
+                      <span className="flex items-center pr-4 text-green-600">
                         ✓
                       </span>
                     )}
                   </div>
 
                   <div className="mt-1 flex justify-between text-xs">
-                    <span
-                      id="mobile-error"
-                      className={
-                        errors.mobile
-                          ? "text-red-600"
-                          : mobileValid
-                          ? "text-green-600"
-                          : "text-gray-400"
-                      }
-                    >
+                    <span className={errors.mobile ? "text-red-600" : "text-gray-400"}>
                       {errors.mobile ||
-                        (mobileValid
-                          ? "Valid mobile number"
-                          : "Enter a valid 10-digit Indian number")}
+                        "Enter a valid 10-digit Indian number"}
                     </span>
 
                     <span className="text-gray-400">
                       {formData.mobile.length}/10
                     </span>
                   </div>
-
-                  <p className="mt-1 text-xs text-gray-400">
-                    Phone ownership should be verified through OTP
-                    by the server.
-                  </p>
                 </div>
               </div>
             </div>
 
             <div className="my-8 border-t border-gray-100" />
 
-            {/* Property Details */}
-            <div className="animate-fade-up delay-200 mb-8">
-              <div className="mb-5">
-                <h2 className="text-lg font-bold text-gray-900">
-                  Property Information
-                </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  Tell us about your PG or hostel business.
-                </p>
-              </div>
+            {/* Property Information */}
+            <div className="mb-8">
+              <h2 className="mb-1 text-lg font-bold text-gray-900">
+                Property Information
+              </h2>
+
+              <p className="mb-5 text-sm text-gray-500">
+                Tell us about your PG or hostel business.
+              </p>
 
               <div className="grid gap-5 sm:grid-cols-2">
 
@@ -549,13 +446,9 @@ function OwnerRegister() {
                     value={formData.pgName}
                     onChange={handleChange}
                     className={inputClass("pgName")}
-                    aria-invalid={!!errors.pgName}
-                    aria-describedby="pgName-error"
                   />
 
-                  <div id="pgName-error">
-                    <ErrorText name="pgName" />
-                  </div>
+                  <ErrorText name="pgName" />
                 </div>
 
                 <div>
@@ -569,7 +462,6 @@ function OwnerRegister() {
                     value={formData.propertyType}
                     onChange={handleChange}
                     className={inputClass("propertyType")}
-                    aria-invalid={!!errors.propertyType}
                   >
                     <option value="">Select property type</option>
                     <option value="Boys PG">Boys PG</option>
@@ -595,13 +487,9 @@ function OwnerRegister() {
                     value={formData.numberOfProperties}
                     onChange={handleChange}
                     className={inputClass("numberOfProperties")}
-                    aria-invalid={!!errors.numberOfProperties}
-                    aria-describedby="property-count-error"
                   />
 
-                  <div id="property-count-error">
-                    <ErrorText name="numberOfProperties" />
-                  </div>
+                  <ErrorText name="numberOfProperties" />
                 </div>
 
                 <div>
@@ -619,7 +507,6 @@ function OwnerRegister() {
                     value={formData.city}
                     onChange={handleChange}
                     className={inputClass("city")}
-                    aria-invalid={!!errors.city}
                   />
 
                   <ErrorText name="city" />
@@ -640,7 +527,6 @@ function OwnerRegister() {
                     value={formData.address}
                     onChange={handleChange}
                     className={inputClass("address")}
-                    aria-invalid={!!errors.address}
                   />
 
                   <ErrorText name="address" />
@@ -651,15 +537,14 @@ function OwnerRegister() {
             <div className="my-8 border-t border-gray-100" />
 
             {/* Account Security */}
-            <div className="animate-fade-up delay-300 mb-8">
-              <div className="mb-5">
-                <h2 className="text-lg font-bold text-gray-900">
-                  Account Security
-                </h2>
-                <p className="mt-1 text-sm text-gray-500">
-                  Create a strong password for your account.
-                </p>
-              </div>
+            <div className="mb-8">
+              <h2 className="mb-1 text-lg font-bold text-gray-900">
+                Account Security
+              </h2>
+
+              <p className="mb-5 text-sm text-gray-500">
+                Create a strong password for your account.
+              </p>
 
               <div className="grid gap-5 sm:grid-cols-2">
 
@@ -677,8 +562,6 @@ function OwnerRegister() {
                     value={formData.password}
                     onChange={handleChange}
                     className={inputClass("password")}
-                    aria-invalid={!!errors.password}
-                    aria-describedby="password-error"
                   />
 
                   <div className="mt-3 space-y-1.5 text-xs">
@@ -706,18 +589,14 @@ function OwnerRegister() {
                     ].map((rule) => (
                       <p
                         key={rule.label}
-                        className={`transition-colors duration-300 ${
-                          rule.valid ? "text-green-600" : "text-gray-400"
-                        }`}
+                        className={rule.valid ? "text-green-600" : "text-gray-400"}
                       >
                         {rule.valid ? "✓" : "○"} {rule.label}
                       </p>
                     ))}
                   </div>
 
-                  <div id="password-error">
-                    <ErrorText name="password" />
-                  </div>
+                  <ErrorText name="password" />
                 </div>
 
                 <div>
@@ -734,48 +613,42 @@ function OwnerRegister() {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     className={inputClass("confirmPassword")}
-                    aria-invalid={!!errors.confirmPassword}
-                    aria-describedby="confirm-password-error"
                   />
 
                   {formData.confirmPassword.length > 0 && (
-                    <p
-                      className={`mt-2 animate-fade-in text-xs ${
-                        passwordsMatch ? "text-green-600" : "text-red-500"
-                      }`}
-                    >
+                    <p className={`mt-2 text-xs ${
+                      passwordsMatch ? "text-green-600" : "text-red-500"
+                    }`}>
                       {passwordsMatch
                         ? "✓ Passwords match"
                         : "Passwords do not match"}
                     </p>
                   )}
 
-                  <div id="confirm-password-error">
-                    <ErrorText name="confirmPassword" />
-                  </div>
+                  <ErrorText name="confirmPassword" />
                 </div>
               </div>
             </div>
 
             <div className="my-8 border-t border-gray-100" />
 
-            {/* Terms */}
-            <div className="animate-fade-up delay-400 mb-6">
+            {/* Terms and Conditions */}
+            <div className="mb-6">
               <div className="flex items-start gap-3">
+
                 <input
-                  ref={termsCheckboxRef}
                   id="agreeTerms"
                   type="checkbox"
                   checked={agreeTerms}
                   onChange={(e) => {
                     setAgreeTerms(e.target.checked);
+
                     setErrors((prev) => ({
                       ...prev,
                       terms: "",
                     }));
                   }}
                   className="mt-1 h-4 w-4 cursor-pointer accent-blue-600"
-                  aria-invalid={!!errors.terms}
                 />
 
                 <label
@@ -783,6 +656,7 @@ function OwnerRegister() {
                   className="text-sm leading-6 text-gray-600"
                 >
                   I have read and agree to the{" "}
+
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
@@ -794,33 +668,36 @@ function OwnerRegister() {
                 </label>
               </div>
 
-              {errors.terms && (
-                <p className="mt-2 text-xs text-red-600" role="alert">
-                  {errors.terms}
-                </p>
-              )}
+              <ErrorText name="terms" />
             </div>
 
-            {/* API Messages */}
+            {/* API Error */}
             {apiError && (
               <div
-                className="mb-5 animate-fade-in rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
                 role="alert"
               >
-                {apiError}
+                <div className="flex items-start gap-2">
+                  <span>⚠</span>
+                  <span>{apiError}</span>
+                </div>
               </div>
             )}
 
+            {/* API Success */}
             {successMessage && (
               <div
-                className="mb-5 animate-fade-in rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700"
+                className="mb-5 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700"
                 role="status"
               >
-                {successMessage}
+                <div className="flex items-start gap-2">
+                  <span>✓</span>
+                  <span>{successMessage}</span>
+                </div>
               </div>
             )}
 
-            {/* Submit */}
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading || !!successMessage}
@@ -829,11 +706,16 @@ function OwnerRegister() {
               {loading ? (
                 <>
                   <span className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  Creating Account...
+                  Please wait...
+                </>
+              ) : successMessage ? (
+                <>
+                  Account Created ✓
                 </>
               ) : (
                 <>
                   Create Owner Account
+
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
@@ -843,6 +725,7 @@ function OwnerRegister() {
 
             <p className="mt-5 text-center text-sm text-gray-500">
               Already have an account?{" "}
+
               <Link
                 to="/owner/login"
                 className="font-semibold text-blue-600 hover:underline"
@@ -850,15 +733,16 @@ function OwnerRegister() {
                 Login
               </Link>
             </p>
+
           </form>
         </div>
 
-        <p className="mt-6 animate-fade-in text-center text-xs text-gray-400">
+        <p className="mt-6 text-center text-xs text-gray-400">
           Your information is used to create and manage your owner account.
         </p>
       </div>
 
-      {/* Animated Terms Modal */}
+      {/* Terms and Conditions Modal */}
       {showTerms && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm animate-fade-in"
@@ -869,13 +753,15 @@ function OwnerRegister() {
           }}
         >
           <div
-            ref={termsModalRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="terms-title"
             className="animate-modal flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
           >
+
+            {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5">
+
               <div>
                 <h2
                   id="terms-title"
@@ -883,104 +769,65 @@ function OwnerRegister() {
                 >
                   Terms & Conditions
                 </h2>
+
                 <p className="mt-1 text-xs text-gray-500">
                   Please read these terms before registering.
                 </p>
               </div>
 
               <button
-                ref={termsCloseRef}
                 type="button"
                 onClick={() => setShowTerms(false)}
                 aria-label="Close terms and conditions"
-                className="rounded-lg px-3 py-2 text-xl text-gray-500 transition-all duration-300 hover:rotate-90 hover:bg-gray-100 hover:text-gray-900"
+                className="rounded-lg px-3 py-2 text-xl text-gray-500 hover:bg-gray-100"
               >
                 ×
               </button>
             </div>
 
+            {/* Modal Content */}
             <div className="overflow-y-auto px-6 py-5 text-sm leading-6 text-gray-600">
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  1. Account Registration
-                </h3>
-                <p>
-                  You must provide accurate, complete and up-to-date
-                  information while creating your owner account. You
-                  are responsible for maintaining the accuracy of
-                  your account details.
-                </p>
-              </section>
 
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  2. Account Security
-                </h3>
-                <p>
-                  You are responsible for keeping your login
-                  credentials confidential and for activities carried
-                  out through your account. Notify the platform if
-                  you suspect unauthorized access.
-                </p>
-              </section>
+              {[
+                [
+                  "1. Account Registration",
+                  "You must provide accurate, complete and up-to-date information while creating your owner account.",
+                ],
+                [
+                  "2. Account Security",
+                  "You are responsible for keeping your login credentials confidential and for activities carried out through your account.",
+                ],
+                [
+                  "3. Property Information",
+                  "You must provide correct information about your PG or hostel, including its name, address, type and number of properties.",
+                ],
+                [
+                  "4. Acceptable Use",
+                  "You agree not to misuse the platform, attempt unauthorized access, upload unlawful content or interfere with the service.",
+                ],
+                [
+                  "5. Data and Privacy",
+                  "Account and property information will be handled according to the platform's Privacy Policy.",
+                ],
+                [
+                  "6. Service Availability",
+                  "Maintenance, updates, technical problems or circumstances outside our control may temporarily affect access.",
+                ],
+                [
+                  "7. Account Suspension and Termination",
+                  "Accounts may be restricted or suspended where there is suspected misuse, a security risk or a violation of these terms, subject to applicable law.",
+                ],
+              ].map(([heading, description]) => (
+                <section key={heading} className="mb-5">
 
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  3. Property Information
-                </h3>
-                <p>
-                  You must provide correct information about your
-                  PG or hostel, including its name, address, type and
-                  number of properties. You are responsible for
-                  updating incorrect or outdated information.
-                </p>
-              </section>
+                  <h3 className="mb-1 font-bold text-gray-900">
+                    {heading}
+                  </h3>
 
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  4. Acceptable Use
-                </h3>
-                <p>
-                  You agree not to misuse the platform, attempt
-                  unauthorized access, upload unlawful content or
-                  interfere with the service or other users.
-                </p>
-              </section>
+                  <p>{description}</p>
 
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  5. Data and Privacy
-                </h3>
-                <p>
-                  Account and property information will be handled
-                  according to the platform's Privacy Policy. Do not
-                  upload personal information about tenants unless
-                  you have an appropriate lawful basis to do so.
-                </p>
-              </section>
-
-              <section className="mb-5">
-                <h3 className="mb-1 font-bold text-gray-900">
-                  6. Service Availability
-                </h3>
-                <p>
-                  We aim to keep the platform available and working
-                  properly. Maintenance, updates, technical problems
-                  or circumstances outside our control may
-                  temporarily affect access.
-                </p>
-              </section>
-
-              <section>
-                <h3 className="mb-1 font-bold text-gray-900">
-                  7. Account Suspension and Termination
-                </h3>
-                <p>
-                  Accounts may be restricted or suspended where
-                  there is suspected misuse, a security risk or a
-                  violation of these terms, subject to applicable law.
-                </p>
-              </section>
+                </section>
+              ))}
 
               <div className="mt-6 rounded-xl bg-blue-50 p-4 text-xs leading-5 text-blue-800">
                 By accepting these terms, you confirm that the
@@ -989,11 +836,13 @@ function OwnerRegister() {
               </div>
             </div>
 
+            {/* Modal Footer */}
             <div className="flex flex-col-reverse gap-3 border-t border-gray-100 p-5 sm:flex-row sm:justify-end">
+
               <button
                 type="button"
                 onClick={() => setShowTerms(false)}
-                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 transition-all duration-300 hover:bg-gray-50"
+                className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
               >
                 Close
               </button>
@@ -1002,16 +851,19 @@ function OwnerRegister() {
                 type="button"
                 onClick={() => {
                   setAgreeTerms(true);
+
                   setErrors((prev) => ({
                     ...prev,
                     terms: "",
                   }));
+
                   setShowTerms(false);
                 }}
-                className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg"
+                className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
               >
                 I Agree
               </button>
+
             </div>
           </div>
         </div>
