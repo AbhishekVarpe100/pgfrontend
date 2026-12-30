@@ -5,6 +5,7 @@ import Home from "./Home";
 import Get_Started from "./Get_Started";
 import OwnerRegister from "./OwnerRegister";
 import TenantRegister from "./TenantRegister";
+import Login from "./Login";
 
 function App(){
   return(
@@ -17,6 +18,7 @@ function App(){
 
   <Route path="/register/owner" element={<OwnerRegister />} />
     <Route path="/register/tenant" element={<TenantRegister />} />
+    <Route path="/login" element={<Login></Login>}></Route>
 </Routes>
     </BrowserRouter>
     </>

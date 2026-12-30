@@ -727,7 +727,7 @@ function OwnerRegister() {
               Already have an account?{" "}
 
               <Link
-                to="/owner/login"
+                to="/login"
                 className="font-semibold text-blue-600 hover:underline"
               >
                 Login
