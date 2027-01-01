@@ -607,7 +607,7 @@ function TenantRegister() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
-                placeholder="Enter 6-digit code"
+                
                 value={ownerCode}
                 onChange={(e) => {
                   setOwnerCode(
