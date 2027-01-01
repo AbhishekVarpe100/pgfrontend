@@ -1,4 +1,3 @@
-
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,7 +12,7 @@ function Get_Started() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     );
 
     document.querySelectorAll(".gs-reveal").forEach((el) => {
@@ -508,8 +507,12 @@ function Get_Started() {
         </Link>
 
         <div className="gs2-actions">
-          <Link to="/login" className="gs2-login">Login</Link>
-          <Link to="/" className="gs2-home">← Home</Link>
+          <Link to="/login" className="gs2-login">
+            Login
+          </Link>
+          <Link to="/" className="gs2-home">
+            ← Home
+          </Link>
         </div>
       </nav>
 
@@ -518,28 +521,37 @@ function Get_Started() {
           <span className="gs2-tag">GET STARTED</span>
           <h1>Welcome to PG Manager</h1>
           <p>
-            Manage your PG business or access your tenant
-            account with one simple platform. Select your
-            account type to continue.
+            Manage your PG business or access your tenant account with one
+            simple platform. Select your account type to continue.
           </p>
         </div>
 
         <div className="gs2-cards">
-
           <div className="gs2-card gs-reveal">
             <div className="gs2-icon">🏢</div>
             <h2>I'm a PG Owner</h2>
             <p>
-              Simplify your PG business. Manage properties,
-              tenants, rooms, rent payments and business
-              reports from one dashboard.
+              Simplify your PG business. Manage properties, tenants, rooms, rent
+              payments and business reports from one dashboard.
             </p>
 
             <ul className="gs2-features">
-              <li><span className="gs2-check">✓</span>Manage multiple PG properties</li>
-              <li><span className="gs2-check">✓</span>Manage tenants and room allocation</li>
-              <li><span className="gs2-check">✓</span>Track rent and pending payments</li>
-              <li><span className="gs2-check">✓</span>View business reports and expenses</li>
+              <li>
+                <span className="gs2-check">✓</span>Manage multiple PG
+                properties
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>Manage tenants and room
+                allocation
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>Track rent and pending
+                payments
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>View business reports and
+                expenses
+              </li>
             </ul>
 
             <Link className="gs2-btn" to="/register/owner">
@@ -551,23 +563,30 @@ function Get_Started() {
             <div className="gs2-icon">👤</div>
             <h2>I'm a Tenant</h2>
             <p>
-              Access your PG information, check rent details,
-              view payment history and manage your account
-              conveniently.
+              Access your PG information, check rent details, view payment
+              history and manage your account conveniently.
             </p>
 
             <ul className="gs2-features">
-              <li><span className="gs2-check">✓</span>View your room and PG details</li>
-              <li><span className="gs2-check">✓</span>Check rent payment status</li>
-              <li><span className="gs2-check">✓</span>View payment history</li>
-              <li><span className="gs2-check">✓</span>Access your tenant dashboard</li>
+              <li>
+                <span className="gs2-check">✓</span>View your room and PG
+                details
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>Check rent payment status
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>View payment history
+              </li>
+              <li>
+                <span className="gs2-check">✓</span>Access your tenant dashboard
+              </li>
             </ul>
 
             <Link className="gs2-btn gs2-tenant-btn" to="/register/tenant">
               Register as Tenant →
             </Link>
           </div>
-
         </div>
       </main>
 

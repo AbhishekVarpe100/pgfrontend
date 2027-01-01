@@ -99,12 +99,7 @@ function OwnerRegister() {
       newErrors.pgName = "PG name must be between 2 and 100 characters.";
     }
 
-    const allowedPropertyTypes = [
-      "Boys PG",
-      "Girls PG",
-      "Co-living",
-      "Hostel",
-    ];
+    const allowedPropertyTypes = ["Boys PG", "Girls PG", "Co-living", "Hostel"];
 
     if (!allowedPropertyTypes.includes(formData.propertyType)) {
       newErrors.propertyType = "Please select a valid property type.";
@@ -161,10 +156,7 @@ function OwnerRegister() {
     setLoading(true);
 
     try {
-      const {
-        confirmPassword,
-        ...registrationData
-      } = formData;
+      const { confirmPassword, ...registrationData } = formData;
 
       const payload = {
         ...registrationData,
@@ -175,9 +167,7 @@ function OwnerRegister() {
         city: registrationData.city.trim(),
         address: registrationData.address.trim(),
 
-        numberOfProperties: Number(
-          registrationData.numberOfProperties
-        ),
+        numberOfProperties: Number(registrationData.numberOfProperties),
 
         acceptedTerms: true,
         termsVersion: "1.0",
@@ -192,29 +182,26 @@ function OwnerRegister() {
           headers: {
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
       if (response.data?.success) {
         setSuccessMessage(
           response.data.message ||
-            "Your owner account has been created successfully."
+            "Your owner account has been created successfully.",
         );
       } else {
-        setApiError(
-          response.data?.message ||
-            "Unable to create your account."
-        );
+        setApiError(response.data?.message || "Unable to create your account.");
       }
     } catch (error) {
       if (error.response) {
         setApiError(
           error.response.data?.message ||
-            "Registration failed. Please try again."
+            "Registration failed. Please try again.",
         );
       } else if (error.request) {
         setApiError(
-          "Unable to connect to the server. Please check your connection and try again."
+          "Unable to connect to the server. Please check your connection and try again.",
         );
       } else {
         setApiError(error.message || "Something went wrong.");
@@ -232,8 +219,7 @@ function OwnerRegister() {
         : "border-slate-700 bg-[#101a30] hover:border-cyan-500/50 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
     }`;
 
-  const labelClass =
-    "mb-2 block text-sm font-semibold text-slate-200";
+  const labelClass = "mb-2 block text-sm font-semibold text-slate-200";
 
   const ErrorText = ({ name }) =>
     errors[name] ? (
@@ -267,7 +253,6 @@ function OwnerRegister() {
 
   return (
     <div className="owner-page relative min-h-screen overflow-hidden bg-[#070b18] px-4 py-8 sm:px-6 sm:py-10">
-
       <style>{`
         @keyframes fadeUp {
           from {
@@ -459,7 +444,6 @@ function OwnerRegister() {
 
       {/* Futuristic Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-
         <div className="neon-glow animate-pulse-glow absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-600/25" />
 
         <div className="neon-glow animate-float-slow absolute -right-40 top-1/4 h-[500px] w-[500px] rounded-full bg-cyan-500/20" />
@@ -478,7 +462,6 @@ function OwnerRegister() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-3xl">
-
         {/* Back Button */}
         <div className="mb-7 animate-fade-in">
           <Link
@@ -494,10 +477,8 @@ function OwnerRegister() {
 
         {/* Header */}
         <div className="mb-8 animate-fade-up text-center">
-
           <div className="animate-float relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-cyan-300/40 bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-purple-600/30 text-4xl shadow-[0_0_35px_rgba(34,211,238,0.2)] backdrop-blur-xl">
             🏢
-
             <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-[#070b18] bg-cyan-400 shadow-[0_0_15px_#22d3ee]" />
           </div>
 
@@ -511,21 +492,17 @@ function OwnerRegister() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">
-            Register your PG or hostel and manage your properties
-            from one powerful dashboard.
+            Register your PG or hostel and manage your properties from one
+            powerful dashboard.
           </p>
         </div>
 
         {/* Form Card */}
         <div className="neon-card animate-scale-in animate-border-glow rounded-3xl p-5 sm:p-8 md:p-10">
-
           <form onSubmit={handleSubmit} noValidate>
-
             {/* Personal Information */}
             <div className="mb-8">
-
               <div className="mb-5 flex items-center gap-3">
-
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-xl shadow-[0_0_15px_rgba(34,211,238,0.08)]">
                   👤
                 </div>
@@ -542,7 +519,6 @@ function OwnerRegister() {
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
-
                 <div className="sm:col-span-2">
                   <label className={labelClass} htmlFor="fullName">
                     Full Name *
@@ -569,12 +545,11 @@ function OwnerRegister() {
                     Mobile Number *
                   </label>
 
-                  <div className={`flex overflow-hidden rounded-xl border bg-[#101a30] transition-all focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/20 ${
-                    errors.mobile
-                      ? "border-red-500/70"
-                      : "border-slate-700"
-                  }`}>
-
+                  <div
+                    className={`flex overflow-hidden rounded-xl border bg-[#101a30] transition-all focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/20 ${
+                      errors.mobile ? "border-red-500/70" : "border-slate-700"
+                    }`}
+                  >
                     <span className="flex items-center border-r border-slate-700 bg-slate-800/80 px-4 text-sm font-semibold text-cyan-300">
                       +91
                     </span>
@@ -601,9 +576,12 @@ function OwnerRegister() {
                   </div>
 
                   <div className="mt-1 flex justify-between text-xs">
-                    <span className={errors.mobile ? "text-red-400" : "text-slate-500"}>
-                      {errors.mobile ||
-                        "Enter a valid 10-digit Indian number"}
+                    <span
+                      className={
+                        errors.mobile ? "text-red-400" : "text-slate-500"
+                      }
+                    >
+                      {errors.mobile || "Enter a valid 10-digit Indian number"}
                     </span>
 
                     <span className="text-slate-500">
@@ -618,9 +596,7 @@ function OwnerRegister() {
 
             {/* Property Information */}
             <div className="mb-8">
-
               <div className="mb-5 flex items-center gap-3">
-
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-400/10 text-xl shadow-[0_0_15px_rgba(59,130,246,0.08)]">
                   🏢
                 </div>
@@ -637,7 +613,6 @@ function OwnerRegister() {
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
-
                 <div className="sm:col-span-2">
                   <label className={labelClass} htmlFor="pgName">
                     PG / Hostel Name *
@@ -744,9 +719,7 @@ function OwnerRegister() {
 
             {/* Account Security */}
             <div className="mb-8">
-
               <div className="mb-5 flex items-center gap-3">
-
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/20 bg-purple-400/10 text-xl shadow-[0_0_15px_rgba(168,85,247,0.08)]">
                   🔐
                 </div>
@@ -763,7 +736,6 @@ function OwnerRegister() {
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
-
                 <div>
                   <label className={labelClass} htmlFor="password">
                     Password *
@@ -785,9 +757,7 @@ function OwnerRegister() {
                       <p
                         key={rule.label}
                         className={
-                          rule.valid
-                            ? "text-cyan-400"
-                            : "text-slate-500"
+                          rule.valid ? "text-cyan-400" : "text-slate-500"
                         }
                       >
                         {rule.valid ? "✓" : "○"} {rule.label}
@@ -815,11 +785,11 @@ function OwnerRegister() {
                   />
 
                   {formData.confirmPassword.length > 0 && (
-                    <p className={`mt-2 text-xs ${
-                      passwordsMatch
-                        ? "text-cyan-400"
-                        : "text-red-400"
-                    }`}>
+                    <p
+                      className={`mt-2 text-xs ${
+                        passwordsMatch ? "text-cyan-400" : "text-red-400"
+                      }`}
+                    >
                       {passwordsMatch
                         ? "✓ Passwords match"
                         : "Passwords do not match"}
@@ -835,9 +805,7 @@ function OwnerRegister() {
 
             {/* Terms and Conditions */}
             <div className="mb-6">
-
               <div className="flex items-start gap-3">
-
                 <input
                   id="agreeTerms"
                   type="checkbox"
@@ -858,7 +826,6 @@ function OwnerRegister() {
                   className="text-sm leading-6 text-slate-400"
                 >
                   I have read and agree to the{" "}
-
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
@@ -918,7 +885,6 @@ function OwnerRegister() {
                 ) : (
                   <>
                     Create Owner Account
-
                     <span className="transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
@@ -929,7 +895,6 @@ function OwnerRegister() {
 
             <p className="mt-5 text-center text-sm text-slate-400">
               Already have an account?{" "}
-
               <Link
                 to="/login"
                 className="font-semibold text-cyan-400 transition hover:text-purple-400 hover:underline"
@@ -937,7 +902,6 @@ function OwnerRegister() {
                 Login
               </Link>
             </p>
-
           </form>
         </div>
 
@@ -962,15 +926,10 @@ function OwnerRegister() {
             aria-labelledby="terms-title"
             className="animate-modal flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#101a30] shadow-[0_0_50px_rgba(34,211,238,0.12)]"
           >
-
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-700 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 px-6 py-5">
-
               <div>
-                <h2
-                  id="terms-title"
-                  className="text-xl font-bold text-white"
-                >
+                <h2 id="terms-title" className="text-xl font-bold text-white">
                   Terms & Conditions
                 </h2>
 
@@ -991,7 +950,6 @@ function OwnerRegister() {
 
             {/* Modal Content */}
             <div className="overflow-y-auto px-6 py-5 text-sm leading-6 text-slate-300">
-
               {[
                 [
                   "1. Account Registration",
@@ -1023,26 +981,21 @@ function OwnerRegister() {
                 ],
               ].map(([heading, description]) => (
                 <section key={heading} className="mb-5">
-
-                  <h3 className="mb-1 font-bold text-cyan-300">
-                    {heading}
-                  </h3>
+                  <h3 className="mb-1 font-bold text-cyan-300">{heading}</h3>
 
                   <p>{description}</p>
-
                 </section>
               ))}
 
               <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4 text-xs leading-5 text-cyan-100">
-                By accepting these terms, you confirm that the
-                information you provide is accurate and that you
-                agree to use the platform responsibly.
+                By accepting these terms, you confirm that the information you
+                provide is accurate and that you agree to use the platform
+                responsibly.
               </div>
             </div>
 
             {/* Modal Footer */}
             <div className="flex flex-col-reverse gap-3 border-t border-slate-700 bg-[#0b1427] p-5 sm:flex-row sm:justify-end">
-
               <button
                 type="button"
                 onClick={() => setShowTerms(false)}
@@ -1067,7 +1020,6 @@ function OwnerRegister() {
               >
                 I Agree
               </button>
-
             </div>
           </div>
         </div>

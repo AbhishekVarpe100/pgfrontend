@@ -106,7 +106,7 @@ function TenantRegister() {
         {
           invitationCode: invitationCode.trim(),
         },
-        { timeout: 15000 }
+        { timeout: 15000 },
       );
 
       if (!response.data?.valid) {
@@ -121,7 +121,7 @@ function TenantRegister() {
     } catch (error) {
       setApiError(
         error.response?.data?.message ||
-          "Unable to validate invitation. Please try again."
+          "Unable to validate invitation. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -148,7 +148,7 @@ function TenantRegister() {
           mobile,
           purpose: "tenant_registration",
         },
-        { timeout: 15000 }
+        { timeout: 15000 },
       );
 
       setOtpSessionId(response.data?.otpSessionId || "");
@@ -159,7 +159,7 @@ function TenantRegister() {
     } catch (error) {
       setApiError(
         error.response?.data?.message ||
-          "Unable to send OTP. Please try again."
+          "Unable to send OTP. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -192,7 +192,7 @@ function TenantRegister() {
           purpose: "tenant_registration",
           otpSessionId,
         },
-        { timeout: 15000 }
+        { timeout: 15000 },
       );
 
       if (!response.data?.verified || !response.data?.verificationToken) {
@@ -211,8 +211,7 @@ function TenantRegister() {
       }, 700);
     } catch (error) {
       setApiError(
-        error.response?.data?.message ||
-          "Incorrect OTP. Please try again."
+        error.response?.data?.message || "Incorrect OTP. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -275,21 +274,16 @@ function TenantRegister() {
         termsVersion: "1.0",
       };
 
-      const response = await axios.post(
-        "/api/auth/register",
-        payload,
-        {
-          timeout: 15000,
-          withCredentials: true,
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const response = await axios.post("/api/auth/register", payload, {
+        timeout: 15000,
+        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
 
       setSuccessMessage(
-        response.data?.message ||
-          "Tenant account created successfully!"
+        response.data?.message || "Tenant account created successfully!",
       );
 
       setFormData({
@@ -304,7 +298,7 @@ function TenantRegister() {
     } catch (error) {
       setApiError(
         error.response?.data?.message ||
-          "Registration failed. Please try again."
+          "Registration failed. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -332,7 +326,7 @@ function TenantRegister() {
     const remainingSeconds = seconds % 60;
 
     return `${String(minutes).padStart(2, "0")}:${String(
-      remainingSeconds
+      remainingSeconds,
     ).padStart(2, "0")}`;
   };
 
@@ -361,7 +355,6 @@ function TenantRegister() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#070b18] px-4 py-8 text-white sm:px-6 sm:py-12">
-
       <style>{`
         @keyframes neonFadeUp {
           from {
@@ -486,7 +479,6 @@ function TenantRegister() {
       <div className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-xl">
-
         {/* Back to Home */}
         <div className="mb-7 tenant-fade-in">
           <Link
@@ -502,7 +494,6 @@ function TenantRegister() {
 
         {/* Header */}
         <div className="mb-9 text-center tenant-fade-up">
-
           <div className="tenant-float tenant-neon-pulse mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/20 via-blue-500/15 to-purple-600/20 text-4xl shadow-[0_0_35px_rgba(34,211,238,0.15)]">
             🏠
           </div>
@@ -565,13 +556,9 @@ function TenantRegister() {
 
         {/* Main Card */}
         <div className="neon-card rounded-3xl p-5 transition-all duration-300 sm:p-8">
-
           {/* STEP 1 */}
           {step === 1 && (
-            <form
-              onSubmit={validateInvitation}
-              className="tenant-fade-up"
-            >
+            <form onSubmit={validateInvitation} className="tenant-fade-up">
               <div className="mb-7">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
@@ -583,7 +570,8 @@ function TenantRegister() {
                 </h2>
 
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Ask your PG owner for an invitation code to join their property.
+                  Ask your PG owner for an invitation code to join their
+                  property.
                 </p>
               </div>
 
@@ -626,7 +614,6 @@ function TenantRegister() {
           {/* STEP 2 */}
           {step === 2 && (
             <div className="tenant-fade-up">
-
               <div className="mb-7">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
@@ -710,7 +697,6 @@ function TenantRegister() {
 
               {otpSessionId && (
                 <form onSubmit={verifyOtp} className="mt-7 tenant-fade-in">
-
                   <label className={labelClass} htmlFor="otp">
                     Enter 6-Digit OTP *
                   </label>
@@ -780,7 +766,6 @@ function TenantRegister() {
           {/* STEP 3 */}
           {step === 3 && (
             <form onSubmit={handleRegister} className="tenant-fade-up">
-
               <div className="mb-7">
                 <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
@@ -792,7 +777,8 @@ function TenantRegister() {
                 </h2>
 
                 <p className="mt-2 text-sm leading-6 text-slate-400">
-                  Your mobile number has been verified. Complete your account details.
+                  Your mobile number has been verified. Complete your account
+                  details.
                 </p>
               </div>
 
@@ -805,9 +791,7 @@ function TenantRegister() {
                   Mobile Number Verified
                 </div>
 
-                <p className="mt-2 text-sm text-slate-300">
-                  +91 {mobile}
-                </p>
+                <p className="mt-2 text-sm text-slate-300">+91 {mobile}</p>
               </div>
 
               {/* Full Name */}
@@ -931,8 +915,8 @@ function TenantRegister() {
                       className="font-bold text-cyan-300 transition-colors hover:text-white hover:underline"
                     >
                       Terms & Conditions
-                    </Link>
-                    {" "}and Privacy Policy.
+                    </Link>{" "}
+                    and Privacy Policy.
                   </label>
                 </div>
 
@@ -940,7 +924,8 @@ function TenantRegister() {
               </div>
 
               <p className="mb-6 text-xs leading-5 text-slate-500">
-                Your PG, room and bed details will be connected through your invitation.
+                Your PG, room and bed details will be connected through your
+                invitation.
               </p>
 
               {/* Submit */}
@@ -1008,8 +993,8 @@ function TenantRegister() {
 
         {/* Footer */}
         <p className="mt-7 text-center text-xs leading-5 text-slate-500">
-          <span className="text-cyan-400">◆</span>{" "}
-          Your information is securely used to manage your tenant account.
+          <span className="text-cyan-400">◆</span> Your information is securely
+          used to manage your tenant account.
         </p>
       </div>
     </div>

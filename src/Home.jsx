@@ -11,8 +11,7 @@ const features = [
   {
     icon: "💰",
     title: "Rent Management",
-    description:
-      "Track monthly rent, pending payments, deposits and receipts.",
+    description: "Track monthly rent, pending payments, deposits and receipts.",
   },
   {
     icon: "👥",
@@ -23,14 +22,12 @@ const features = [
   {
     icon: "🛏️",
     title: "Room & Bed Management",
-    description:
-      "Track occupied, available and reserved beds in real time.",
+    description: "Track occupied, available and reserved beds in real time.",
   },
   {
     icon: "🔔",
     title: "Payment Reminders",
-    description:
-      "Keep track of upcoming rent dues and send reminders.",
+    description: "Keep track of upcoming rent dues and send reminders.",
   },
   {
     icon: "📊",
@@ -74,7 +71,7 @@ function Home() {
       {
         threshold: 0.12,
         rootMargin: "0px 0px -30px 0px",
-      }
+      },
     );
 
     document
@@ -84,10 +81,7 @@ function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const chartBars = [
-    35, 55, 45, 70, 60, 85,
-    65, 95, 72, 88, 76, 100,
-  ];
+  const chartBars = [35, 55, 45, 70, 60, 85, 65, 95, 72, 88, 76, 100];
 
   return (
     <>
@@ -1519,11 +1513,9 @@ function Home() {
       `}</style>
 
       <div className="app">
-
         {/* ANIMATED BACKGROUND */}
 
         <div className="neon-background">
-
           <div className="neon-grid" />
 
           <div className="neon-orb neon-orb-one" />
@@ -1539,13 +1531,11 @@ function Home() {
           <div className="neon-particle particle-three" />
           <div className="neon-particle particle-four" />
           <div className="neon-particle particle-five" />
-
         </div>
 
         {/* NAVBAR */}
 
         <nav className="navbar">
-
           <a href="#home" className="logo">
             <span className="logo-icon">P</span>
             PG<span className="logo-text">Manager</span>
@@ -1560,18 +1550,13 @@ function Home() {
           <Link to="/get-started" className="nav-button">
             Get Started
           </Link>
-
         </nav>
 
         {/* HERO */}
 
         <section className="hero" id="home">
-
           <div className="hero-content">
-
-            <div className="eyebrow">
-              ✨ SMART MANAGEMENT FOR MODERN PGs
-            </div>
+            <div className="eyebrow">✨ SMART MANAGEMENT FOR MODERN PGs</div>
 
             <h1>
               Manage your PG business.
@@ -1579,14 +1564,12 @@ function Home() {
             </h1>
 
             <p>
-              One simple platform to manage tenants, rooms,
-              rent, payments and your entire PG business.
-              Spend less time managing records and more time
-              growing your business.
+              One simple platform to manage tenants, rooms, rent, payments and
+              your entire PG business. Spend less time managing records and more
+              time growing your business.
             </p>
 
             <div className="hero-buttons">
-
               <Link to="/get-started" className="primary-button">
                 Start Managing Today →
               </Link>
@@ -1594,38 +1577,28 @@ function Home() {
               <a href="#features" className="secondary-button">
                 Explore Features
               </a>
-
             </div>
 
             <div className="hero-note">
-              ✓ Easy to use &nbsp; ✓ Access from anywhere &nbsp;
-              ✓ Built for PG owners
+              ✓ Easy to use &nbsp; ✓ Access from anywhere &nbsp; ✓ Built for PG
+              owners
             </div>
-
           </div>
 
           {/* DASHBOARD */}
 
           <div className="dashboard dashboard-animation">
-
             <div className="dashboard-top">
-
               <div>
-                <span className="dashboard-label">
-                  OVERVIEW
-                </span>
+                <span className="dashboard-label">OVERVIEW</span>
 
                 <h3>Dashboard</h3>
               </div>
 
-              <span className="live-badge">
-                ● Live Overview
-              </span>
-
+              <span className="live-badge">● Live Overview</span>
             </div>
 
             <div className="stats-grid">
-
               <div className="stat-card">
                 <span>Total Tenants</span>
                 <h2>128</h2>
@@ -1649,19 +1622,14 @@ function Home() {
                 <h2>₹24K</h2>
                 <small>Needs attention</small>
               </div>
-
             </div>
 
             <div className="dashboard-bottom">
-
-              <span className="dashboard-label">
-                MONTHLY COLLECTION
-              </span>
+              <span className="dashboard-label">MONTHLY COLLECTION</span>
 
               <h3>Rent Overview</h3>
 
               <div className="chart">
-
                 {chartBars.map((height, index) => (
                   <div
                     key={index}
@@ -1669,7 +1637,6 @@ function Home() {
                     style={{ height: `${height}%` }}
                   />
                 ))}
-
               </div>
 
               <div className="chart-labels">
@@ -1680,20 +1647,14 @@ function Home() {
                 <span>May</span>
                 <span>Jun</span>
               </div>
-
             </div>
-
           </div>
-
         </section>
 
         {/* TRUST STRIP */}
 
         <section className="trust-strip dynamic-reveal">
-
-          <p>
-            EVERYTHING YOU NEED TO RUN YOUR PG BUSINESS
-          </p>
+          <p>EVERYTHING YOU NEED TO RUN YOUR PG BUSINESS</p>
 
           <div className="trust-items">
             <span>🏢 Properties</span>
@@ -1702,152 +1663,108 @@ function Home() {
             <span>💳 Rent</span>
             <span>📈 Reports</span>
           </div>
-
         </section>
 
         {/* FEATURES */}
 
         <section className="section" id="features">
-
           <div className="section-heading dynamic-reveal">
-
-            <span className="eyebrow">
-              POWERFUL FEATURES
-            </span>
+            <span className="eyebrow">POWERFUL FEATURES</span>
 
             <h2>Everything under one roof.</h2>
 
             <p>
-              No more registers, spreadsheets or scattered records.
-              Manage your PG operations from one place.
+              No more registers, spreadsheets or scattered records. Manage your
+              PG operations from one place.
             </p>
-
           </div>
 
           <div className="features-grid">
-
             {features.map((feature) => (
-              <div
-                className="feature-card dynamic-reveal"
-                key={feature.title}
-              >
-
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
+              <div className="feature-card dynamic-reveal" key={feature.title}>
+                <div className="feature-icon">{feature.icon}</div>
 
                 <h3>{feature.title}</h3>
 
                 <p>{feature.description}</p>
-
               </div>
             ))}
-
           </div>
-
         </section>
 
         {/* HOW IT WORKS */}
 
         <section className="how-section" id="how-it-works">
-
           <div className="section-heading dynamic-reveal">
-
-            <span className="eyebrow">
-              SIMPLE PROCESS
-            </span>
+            <span className="eyebrow">SIMPLE PROCESS</span>
 
             <h2>Get started in three steps.</h2>
 
             <p>
-              Spend less time learning software and more time
-              running your business.
+              Spend less time learning software and more time running your
+              business.
             </p>
-
           </div>
 
           <div className="steps">
-
             <div className="step dynamic-reveal">
               <span>01</span>
               <h3>Create your account</h3>
-              <p>
-                Sign up and set up your PG business profile.
-              </p>
+              <p>Sign up and set up your PG business profile.</p>
             </div>
 
             <div className="step dynamic-reveal">
               <span>02</span>
               <h3>Add your properties</h3>
-              <p>
-                Add rooms, beds, tenants and rent details.
-              </p>
+              <p>Add rooms, beds, tenants and rent details.</p>
             </div>
 
             <div className="step dynamic-reveal">
               <span>03</span>
               <h3>Manage everything</h3>
-              <p>
-                Track rent, occupancy and business performance.
-              </p>
+              <p>Track rent, occupancy and business performance.</p>
             </div>
-
           </div>
-
         </section>
 
         {/* PRICING */}
 
         <section className="section" id="pricing">
-
           <div className="section-heading dynamic-reveal">
-
-            <span className="eyebrow">
-              SIMPLE PRICING
-            </span>
+            <span className="eyebrow">SIMPLE PRICING</span>
 
             <h2>Everything you need. One simple plan.</h2>
 
             <p>
-              Get started with a one-time setup cost of ₹4,999
-              and enjoy all PG management features for just
-              ₹1,499 per month.
+              Get started with a one-time setup cost of ₹4,999 and enjoy all PG
+              management features for just ₹1,499 per month.
             </p>
-
           </div>
 
           <div className="pricing-grid">
-
             <div className="price-card popular dynamic-reveal">
-
-              <div className="popular-label">
-                ALL-IN-ONE PLAN
-              </div>
+              <div className="popular-label">ALL-IN-ONE PLAN</div>
 
               <h3>{plan.name}</h3>
 
               <p>{plan.description}</p>
 
               <div className="setup-price">
-
                 <small>INITIAL SETUP COST</small>
 
                 <h2>
                   ₹{plan.setupCost}
                   <span> / one-time</span>
                 </h2>
-
               </div>
 
               <div className="monthly-price">
-
                 <small>MONTHLY SUBSCRIPTION</small>
 
                 <h2>
                   ₹{plan.price}
                   <span> / month</span>
                 </h2>
-
               </div>
 
               <Link to="/get-started" className="price-button">
@@ -1855,72 +1772,48 @@ function Home() {
               </Link>
 
               <div className="plan-features">
-
                 {plan.features.map((item) => (
-                  <div key={item}>
-                    ✓ &nbsp; {item}
-                  </div>
+                  <div key={item}>✓ &nbsp; {item}</div>
                 ))}
-
               </div>
-
             </div>
-
           </div>
 
           <p className="pricing-note">
-            ₹4,999 one-time setup + ₹1,499 monthly subscription.
-            Taxes, if applicable, will be additional.
+            ₹4,999 one-time setup + ₹1,499 monthly subscription. Taxes, if
+            applicable, will be additional.
           </p>
-
         </section>
 
         {/* CTA */}
 
         <section className="cta-section dynamic-reveal" id="contact">
+          <span className="eyebrow">READY TO SIMPLIFY YOUR BUSINESS?</span>
 
-          <span className="eyebrow">
-            READY TO SIMPLIFY YOUR BUSINESS?
-          </span>
-
-          <h2>
-            Your PG business deserves better management.
-          </h2>
+          <h2>Your PG business deserves better management.</h2>
 
           <p>
-            Take control of your tenants, rooms and rent
-            with one easy-to-use platform.
+            Take control of your tenants, rooms and rent with one easy-to-use
+            platform.
           </p>
 
-          <a
-            href="mailto:hello@pgmanager.in"
-            className="primary-button"
-          >
+          <a href="mailto:hello@pgmanager.in" className="primary-button">
             Contact Us →
           </a>
-
         </section>
 
         {/* FOOTER */}
 
         <footer className="footer">
-
           <a href="#home" className="logo">
             <span className="logo-icon">P</span>
             PG<span className="logo-text">Manager</span>
           </a>
 
-          <p>
-            © {new Date().getFullYear()} PG Manager.
-            All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} PG Manager. All rights reserved.</p>
 
-          <a href="#home">
-            Back to top ↑
-          </a>
-
+          <a href="#home">Back to top ↑</a>
         </footer>
-
       </div>
     </>
   );
