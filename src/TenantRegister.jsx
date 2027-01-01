@@ -861,7 +861,7 @@ function TenantRegister() {
             <p className="text-sm text-gray-500">
               Already have an account?{" "}
               <Link
-                to="/tenant/login"
+                to="/login"
                 className="font-semibold text-blue-600 hover:underline"
               >
                 Login
