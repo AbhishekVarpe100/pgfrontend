@@ -1797,9 +1797,9 @@ function Home() {
             platform.
           </p>
 
-          <a href="mailto:hello@pgmanager.in" className="primary-button">
+          <Link to={"/contact-us"} className="primary-button">
             Contact Us →
-          </a>
+          </Link>
         </section>
 
         {/* FOOTER */}

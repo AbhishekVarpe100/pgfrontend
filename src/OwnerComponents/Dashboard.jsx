@@ -39,12 +39,18 @@ const GENERATE_CODE_URL =
   "http://localhost:3000/api/auth/generate-tenant-code";
 const LOGOUT_URL = "http://localhost:3000/api/auth/logout";
 
-const VERIFICATION_STORAGE_KEY = "tenantVerification";
+// Separate session storage for every owner
+const getVerificationStorageKey = (ownerId) =>
+  `tenantVerification_${ownerId}`;
 
-// Retrieve saved verification code from sessionStorage
-const getSavedVerificationCode = () => {
+// Retrieve saved verification code for a specific owner
+const getSavedVerificationCode = (ownerId) => {
+  if (!ownerId) return null;
+
+  const storageKey = getVerificationStorageKey(ownerId);
+
   try {
-    const saved = sessionStorage.getItem(VERIFICATION_STORAGE_KEY);
+    const saved = sessionStorage.getItem(storageKey);
 
     if (!saved) return null;
 
@@ -52,17 +58,18 @@ const getSavedVerificationCode = () => {
 
     if (
       !parsed.code ||
+      !/^\d{6}$/.test(String(parsed.code)) ||
       !parsed.expiresAt ||
       !Number.isFinite(new Date(parsed.expiresAt).getTime()) ||
       new Date(parsed.expiresAt).getTime() <= Date.now()
     ) {
-      sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+      sessionStorage.removeItem(storageKey);
       return null;
     }
 
     return parsed;
   } catch (error) {
-    sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+    sessionStorage.removeItem(storageKey);
     return null;
   }
 };
@@ -245,37 +252,22 @@ function OwnerDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
-  // Restore saved verification code when component mounts
-  const [savedVerification] = useState(() => getSavedVerificationCode());
-
-  const [verificationCode, setVerificationCode] = useState(
-    () => savedVerification?.code || ""
-  );
-
-  const [codeExpiresAt, setCodeExpiresAt] = useState(
-    () => savedVerification?.expiresAt || null
-  );
+  // Owner-specific verification code state
+  const [verificationCode, setVerificationCode] = useState("");
+  const [codeExpiresAt, setCodeExpiresAt] = useState(null);
 
   const [generatingCode, setGeneratingCode] = useState(false);
   const [codeError, setCodeError] = useState("");
 
-  const [remainingSeconds, setRemainingSeconds] = useState(() => {
-    if (!savedVerification?.expiresAt) return 0;
-
-    return Math.max(
-      0,
-      Math.ceil(
-        (new Date(savedVerification.expiresAt).getTime() - Date.now()) /
-          1000
-      )
-    );
-  });
-
+  const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const currentPath = window.location.pathname;
 
-  // Fetch owner profile
+  // ============================================
+  // FETCH OWNER PROFILE AND RESTORE OWNER CODE
+  // ============================================
+
   useEffect(() => {
     let isMounted = true;
 
@@ -284,6 +276,14 @@ function OwnerDashboard() {
         setProfileLoading(true);
         setProfileError("");
 
+        // Clear previous owner data while loading
+        setOwner(null);
+        setVerificationCode("");
+        setCodeExpiresAt(null);
+        setRemainingSeconds(0);
+        setCodeError("");
+        setCopied(false);
+
         const response = await axios.get(API_URL, {
           withCredentials: true,
           timeout: 15000,
@@ -291,28 +291,57 @@ function OwnerDashboard() {
 
         if (!isMounted) return;
 
-        if (response.data.success) {
-          setOwner(response.data.user);
+        if (response.data?.success && response.data?.owner?._id) {
+          const ownerData = response.data.owner;
+
+          setOwner(ownerData);
+
+          // Retrieve code belonging only to this owner
+          const savedVerification = getSavedVerificationCode(
+            ownerData._id,
+          );
+
+          if (savedVerification) {
+            const expiryTime = new Date(
+              savedVerification.expiresAt,
+            ).getTime();
+
+            setVerificationCode(savedVerification.code);
+            setCodeExpiresAt(savedVerification.expiresAt);
+
+            setRemainingSeconds(
+              Math.max(
+                0,
+                Math.ceil((expiryTime - Date.now()) / 1000),
+              ),
+            );
+          } else {
+            setVerificationCode("");
+            setCodeExpiresAt(null);
+            setRemainingSeconds(0);
+          }
         } else {
-          setProfileError("Unable to load owner profile.");
+          setProfileError(
+            response.data?.message ||
+              "Unable to load owner profile.",
+          );
         }
       } catch (error) {
         if (!isMounted) return;
 
         if (error.response?.status === 401) {
-          sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
           navigate("/login", { replace: true });
           return;
         }
 
         if (error.response?.status === 403) {
           setProfileError(
-            "You do not have permission to access this page."
+            "You do not have permission to access this page.",
           );
         } else {
           setProfileError(
             error.response?.data?.message ||
-              "Unable to load your profile. Please try again."
+              "Unable to load your profile. Please try again.",
           );
         }
       } finally {
@@ -329,7 +358,10 @@ function OwnerDashboard() {
     };
   }, [navigate]);
 
-  // Close profile menu when clicking outside or pressing Escape
+  // ============================================
+  // CLOSE PROFILE MENU
+  // ============================================
+
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (
@@ -356,8 +388,16 @@ function OwnerDashboard() {
     };
   }, []);
 
-  // Generate tenant verification code
+  // ============================================
+  // GENERATE TENANT VERIFICATION CODE
+  // ============================================
+
   const handleGenerateCode = async () => {
+    if (!owner?._id) {
+      setCodeError("Owner profile is not available.");
+      return;
+    }
+
     try {
       setGeneratingCode(true);
       setCodeError("");
@@ -369,10 +409,10 @@ function OwnerDashboard() {
         {
           withCredentials: true,
           timeout: 15000,
-        }
+        },
       );
 
-      if (response.data.success) {
+      if (response.data?.success) {
         const generatedCode = String(response.data.code || "");
         const expiresAt = response.data.expiresAt;
 
@@ -385,18 +425,20 @@ function OwnerDashboard() {
           expiryTime <= Date.now()
         ) {
           setCodeError(
-            "The server did not return a valid verification code."
+            "The server did not return a valid verification code.",
           );
           return;
         }
 
-        // Save code and original expiry time
+        // Save code using the authenticated owner's ID
+        const storageKey = getVerificationStorageKey(owner._id);
+
         sessionStorage.setItem(
-          VERIFICATION_STORAGE_KEY,
+          storageKey,
           JSON.stringify({
             code: generatedCode,
             expiresAt,
-          })
+          }),
         );
 
         setVerificationCode(generatedCode);
@@ -405,27 +447,26 @@ function OwnerDashboard() {
         setRemainingSeconds(
           Math.max(
             0,
-            Math.ceil((expiryTime - Date.now()) / 1000)
-          )
+            Math.ceil((expiryTime - Date.now()) / 1000),
+          ),
         );
       } else {
         setCodeError(
-          response.data.message || "Code generation failed."
+          response.data?.message || "Code generation failed.",
         );
       }
     } catch (error) {
       console.error(
         "Generate Code Error:",
-        error.response?.data || error
+        error.response?.data || error,
       );
 
       setCodeError(
         error.response?.data?.message ||
-          "Unable to generate verification code. Please try again."
+          "Unable to generate verification code. Please try again.",
       );
 
       if (error.response?.status === 401) {
-        sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
         navigate("/login", { replace: true });
       }
     } finally {
@@ -433,16 +474,21 @@ function OwnerDashboard() {
     }
   };
 
-  // Verification code countdown
+  // ============================================
+  // VERIFICATION CODE COUNTDOWN
+  // ============================================
+
   useEffect(() => {
-    if (!codeExpiresAt) return;
+    if (!codeExpiresAt || !owner?._id) return;
+
+    const storageKey = getVerificationStorageKey(owner._id);
 
     const updateCountdown = () => {
       const expiryTime = new Date(codeExpiresAt).getTime();
 
       const remaining = Math.max(
         0,
-        Math.ceil((expiryTime - Date.now()) / 1000)
+        Math.ceil((expiryTime - Date.now()) / 1000),
       );
 
       setRemainingSeconds(remaining);
@@ -451,7 +497,7 @@ function OwnerDashboard() {
         setVerificationCode("");
         setCopied(false);
 
-        sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+        sessionStorage.removeItem(storageKey);
       }
     };
 
@@ -460,12 +506,18 @@ function OwnerDashboard() {
     const interval = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(interval);
-  }, [codeExpiresAt]);
+  }, [codeExpiresAt, owner?._id]);
 
-  // Copy verification code
+  // ============================================
+  // COPY VERIFICATION CODE
+  // ============================================
+
   const handleCopyCode = async () => {
+    if (!verificationCode) return;
+
     try {
       await navigator.clipboard.writeText(verificationCode);
+
       setCopied(true);
 
       setTimeout(() => setCopied(false), 2000);
@@ -474,7 +526,10 @@ function OwnerDashboard() {
     }
   };
 
-  // Logout
+  // ============================================
+  // LOGOUT
+  // ============================================
+
   const handleLogout = async () => {
     try {
       await axios.post(
@@ -482,17 +537,24 @@ function OwnerDashboard() {
         {},
         {
           withCredentials: true,
-        }
+        },
       );
     } catch (error) {
       // Redirect even if logout API fails.
     } finally {
-      sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+      // Clear displayed code. Keep other owners' storage untouched.
+      setVerificationCode("");
+      setCodeExpiresAt(null);
+      setRemainingSeconds(0);
+
       navigate("/login", { replace: true });
     }
   };
 
-  // Owner details
+  // ============================================
+  // OWNER DETAILS
+  // ============================================
+
   const ownerName = owner?.fullName || "Owner";
 
   const ownerInitials = ownerName
@@ -781,7 +843,9 @@ function OwnerDashboard() {
               </p>
 
               {profileError && (
-                <p className="mt-2 text-xs text-red-400">{profileError}</p>
+                <p className="mt-2 text-xs text-red-400">
+                  {profileError}
+                </p>
               )}
             </div>
 
@@ -853,14 +917,14 @@ function OwnerDashboard() {
                 </h3>
 
                 <p className="mt-1 max-w-lg text-xs leading-5 text-slate-500">
-                  Generate a secure 6-digit code and share it with your tenant
-                  to verify their registration.
+                  Generate a secure 6-digit code and share it with your
+                  tenant to verify their registration.
                 </p>
               </div>
 
               <button
                 onClick={handleGenerateCode}
-                disabled={generatingCode}
+                disabled={generatingCode || profileLoading || !owner?._id}
                 className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-xs font-bold text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Plus size={16} />
@@ -902,21 +966,24 @@ function OwnerDashboard() {
                   </div>
 
                   <span className="text-sm font-bold tabular-nums text-orange-400">
-                    {String(Math.floor(remainingSeconds / 60)).padStart(2, "0")}:
+                    {String(
+                      Math.floor(remainingSeconds / 60),
+                    ).padStart(2, "0")}
+                    :
                     {String(remainingSeconds % 60).padStart(2, "0")}
                   </span>
                 </div>
 
                 <p className="mt-3 text-[10px] text-slate-500">
-                  This code can only be used within five minutes.
+                  This code can only be used within twenty minutes.
                 </p>
               </div>
             )}
 
             {codeExpiresAt && remainingSeconds === 0 && (
               <p className="mt-5 text-xs text-orange-400">
-                Your previous verification code has expired. Generate a new
-                code to continue.
+                Your previous verification code has expired. Generate a
+                new code to continue.
               </p>
             )}
 
@@ -958,9 +1025,15 @@ function OwnerDashboard() {
 
                   <div className="mt-3 flex items-center gap-1.5">
                     {stat.positive ? (
-                      <TrendingUp size={14} className="text-emerald-400" />
+                      <TrendingUp
+                        size={14}
+                        className="text-emerald-400"
+                      />
                     ) : (
-                      <TrendingDown size={14} className="text-orange-400" />
+                      <TrendingDown
+                        size={14}
+                        className="text-orange-400"
+                      />
                     )}
 
                     <span

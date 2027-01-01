@@ -11,6 +11,7 @@ import Dashboard from "./OwnerComponents/Dashboard";
 import TenantDashboard from "./TenenatComponents/TenantDashboard";
 
 import ProtectedRoute from "./OwnerComponents/ProtectedRoute";
+import ContactUs from "./ContactUs";
 
 function App() {
   return (
@@ -25,22 +26,17 @@ function App() {
 
         <Route path="/register/tenant" element={<TenantRegister />} />
 
+        <Route path="/contact-us" element={<ContactUs></ContactUs>}></Route>
+
         <Route path="/login" element={<Login />} />
 
         {/* Protected Owner Routes */}
         <Route element={<ProtectedRoute allowedRole="owner" />}>
-          <Route
-            path="/owner/dashboard"
-            element={<Dashboard />}
-          />
+          <Route path="/owner/*" element={<Dashboard />} />
         </Route>
 
-        {/* Protected Tenant Routes */}
         <Route element={<ProtectedRoute allowedRole="tenant" />}>
-          <Route
-            path="/tenant/dashboard"
-            element={<TenantDashboard />}
-          />
+          <Route path="/tenant/*" element={<TenantDashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>

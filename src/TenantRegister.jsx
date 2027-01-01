@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -14,14 +15,20 @@ function TenantRegister() {
 
   const [verifiedOwner, setVerifiedOwner] = useState(null);
 
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     fullName: "",
+    email: "",
+    contactNumber: "",
+    emergencyContactNumber: "",
+    homeAddress: "",
     password: "",
     confirmPassword: "",
     idProofType: "",
     idProofFront: null,
     idProofBack: null,
-  });
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
 
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState("");
@@ -57,7 +64,7 @@ function TenantRegister() {
   };
 
   // ============================================
-  // IMAGE PREVIEW MANAGEMENT
+  // IMAGE PREVIEW CLEANUP
   // ============================================
 
   useEffect(() => {
@@ -75,6 +82,10 @@ function TenantRegister() {
   ];
 
   const maxFileSize = 5 * 1024 * 1024;
+
+  // ============================================
+  // IMAGE UPLOAD HANDLING
+  // ============================================
 
   const handleFileChange = (e, field) => {
     const file = e.target.files?.[0];
@@ -137,15 +148,24 @@ function TenantRegister() {
   };
 
   // ============================================
-  // FORM CHANGE
+  // FORM CHANGE HANDLING
   // ============================================
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
 
+    let updatedValue = value;
+
+    if (
+      name === "contactNumber" ||
+      name === "emergencyContactNumber"
+    ) {
+      updatedValue = value.replace(/\D/g, "").slice(0, 10);
+    }
+
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: updatedValue,
     }));
 
     setErrors((prev) => ({
@@ -181,7 +201,7 @@ function TenantRegister() {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/auth/verify-owner-code",
+        "http://localhost:3000/api/tenant/verify-owner-code",
         {
           code: Number(ownerCode),
         },
@@ -231,33 +251,84 @@ function TenantRegister() {
     const newErrors = {};
 
     const fullName = formData.fullName.trim();
+    const email = formData.email.trim();
+    const homeAddress = formData.homeAddress.trim();
 
+    // Full Name
     if (!fullName) {
       newErrors.fullName = "Please enter your full name.";
     } else if (fullName.length < 2 || fullName.length > 80) {
-      newErrors.fullName = "Name must be between 2 and 80 characters.";
+      newErrors.fullName =
+        "Name must be between 2 and 80 characters.";
     }
 
+    // Email
+    if (!email) {
+      newErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    // Contact Number
+    if (!formData.contactNumber) {
+      newErrors.contactNumber =
+        "Please enter your contact number.";
+    } else if (!/^[6-9]\d{9}$/.test(formData.contactNumber)) {
+      newErrors.contactNumber =
+        "Please enter a valid 10-digit Indian mobile number.";
+    }
+
+    // Emergency Contact Number
+    if (!formData.emergencyContactNumber) {
+      newErrors.emergencyContactNumber =
+        "Please enter an emergency contact number.";
+    } else if (
+      !/^[6-9]\d{9}$/.test(formData.emergencyContactNumber)
+    ) {
+      newErrors.emergencyContactNumber =
+        "Please enter a valid 10-digit Indian mobile number.";
+    }
+
+    // Home Address
+    if (!homeAddress) {
+      newErrors.homeAddress =
+        "Please enter your home address.";
+    } else if (homeAddress.length < 10) {
+      newErrors.homeAddress =
+        "Home address must contain at least 10 characters.";
+    } else if (homeAddress.length > 500) {
+      newErrors.homeAddress =
+        "Home address cannot exceed 500 characters.";
+    }
+
+    // Password
     if (!passwordValid) {
       newErrors.password =
         "Use at least 8 characters with uppercase, lowercase, number and special character.";
     }
 
+    // Confirm Password
     if (!formData.confirmPassword) {
-      newErrors.confirmPassword = "Please confirm your password.";
+      newErrors.confirmPassword =
+        "Please confirm your password.";
     } else if (!passwordsMatch) {
-      newErrors.confirmPassword = "Passwords do not match.";
+      newErrors.confirmPassword =
+        "Passwords do not match.";
     }
 
+    // ID Proof Type
     if (!formData.idProofType) {
-      newErrors.idProofType = "Please select your ID proof type.";
+      newErrors.idProofType =
+        "Please select your ID proof type.";
     }
 
+    // Front Image
     if (!formData.idProofFront) {
       newErrors.idProofFront =
         "Please upload the front side of your ID proof.";
     }
 
+    // Back Image
     if (!formData.idProofBack) {
       newErrors.idProofBack =
         "Please upload the back side of your ID proof.";
@@ -280,6 +351,7 @@ function TenantRegister() {
       setApiError(
         "Owner verification is missing. Please verify your PG owner again."
       );
+
       setStep(1);
       return;
     }
@@ -292,6 +364,28 @@ function TenantRegister() {
       const payload = new FormData();
 
       payload.append("fullName", formData.fullName.trim());
+      payload.append(
+        "email",
+        formData.email.trim().toLowerCase()
+      );
+
+      // Tenant's personal contact number
+      payload.append(
+        "contactNumber",
+        formData.contactNumber
+      );
+
+      // Emergency contact number
+      payload.append(
+        "emergencyContactNumber",
+        formData.emergencyContactNumber
+      );
+
+      payload.append(
+        "homeAddress",
+        formData.homeAddress.trim()
+      );
+
       payload.append("password", formData.password);
 
       payload.append(
@@ -300,11 +394,19 @@ function TenantRegister() {
       );
 
       payload.append("idProofType", formData.idProofType);
-      payload.append("idProofFront", formData.idProofFront);
-      payload.append("idProofBack", formData.idProofBack);
+
+      payload.append(
+        "idProofFront",
+        formData.idProofFront
+      );
+
+      payload.append(
+        "idProofBack",
+        formData.idProofBack
+      );
 
       const response = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "http://localhost:3000/api/tenant/register",
         payload,
         {
           timeout: 30000,
@@ -317,17 +419,11 @@ function TenantRegister() {
           "Tenant account created successfully!"
       );
 
-      setFormData({
-        fullName: "",
-        password: "",
-        confirmPassword: "",
-        idProofType: "",
-        idProofFront: null,
-        idProofBack: null,
-      });
+      setFormData(initialFormData);
 
       setOwnerCode("");
       setOwnerCodeVerificationToken("");
+      setVerifiedOwner(null);
 
       setPreviews({
         idProofFront: "",
@@ -607,7 +703,6 @@ function TenantRegister() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 maxLength={6}
-                
                 value={ownerCode}
                 onChange={(e) => {
                   setOwnerCode(
@@ -696,6 +791,115 @@ function TenantRegister() {
                 />
 
                 <ErrorText name="fullName" />
+              </div>
+
+              {/* Email Address */}
+              <div className="mb-5">
+                <label className={labelClass} htmlFor="email">
+                  Email Address *
+                </label>
+
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="Enter your email address"
+                  value={formData.email}
+                  onChange={handleFormChange}
+                  className={inputClass("email")}
+                />
+
+                <ErrorText name="email" />
+              </div>
+
+              {/* Contact Number */}
+              <div className="mb-5">
+                <label className={labelClass} htmlFor="contactNumber">
+                  Contact Number *
+                </label>
+
+                <input
+                  id="contactNumber"
+                  name="contactNumber"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  maxLength={10}
+                  placeholder="Enter your 10-digit mobile number"
+                  value={formData.contactNumber}
+                  onChange={handleFormChange}
+                  className={inputClass("contactNumber")}
+                />
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Enter your personal mobile number for account
+                  communication.
+                </p>
+
+                <ErrorText name="contactNumber" />
+              </div>
+
+              {/* Emergency Contact Number */}
+              <div className="mb-5">
+                <label
+                  className={labelClass}
+                  htmlFor="emergencyContactNumber"
+                >
+                  Emergency Contact Number *
+                </label>
+
+                <input
+                  id="emergencyContactNumber"
+                  name="emergencyContactNumber"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  maxLength={10}
+                  placeholder="Enter alternate 10-digit mobile number"
+                  value={formData.emergencyContactNumber}
+                  onChange={handleFormChange}
+                  className={inputClass("emergencyContactNumber")}
+                />
+
+                <p className="mt-2 text-xs text-slate-500">
+                  Enter a family member's or trusted person's mobile number.
+                </p>
+
+                <ErrorText name="emergencyContactNumber" />
+              </div>
+
+              {/* Home Address */}
+              <div className="mb-5">
+                <label className={labelClass} htmlFor="homeAddress">
+                  Permanent Home Address *
+                </label>
+
+                <textarea
+                  id="homeAddress"
+                  name="homeAddress"
+                  rows={4}
+                  maxLength={500}
+                  placeholder="Enter your complete home address, including house number, street, area, city, state and PIN code"
+                  value={formData.homeAddress}
+                  onChange={handleFormChange}
+                  className={`${inputClass(
+                    "homeAddress"
+                  )} min-h-[110px] resize-y`}
+                />
+
+                <div className="mt-2 flex justify-between gap-3">
+                  <p className="text-xs text-slate-500">
+                    Enter your permanent residential address.
+                  </p>
+
+                  <p className="shrink-0 text-xs text-slate-500">
+                    {formData.homeAddress.length}/500
+                  </p>
+                </div>
+
+                <ErrorText name="homeAddress" />
               </div>
 
               {/* Password */}
@@ -799,11 +1003,17 @@ function TenantRegister() {
                       Select your ID proof
                     </option>
 
-                    <option value="Aadhaar Card" className="bg-[#101a30]">
+                    <option
+                      value="Aadhaar Card"
+                      className="bg-[#101a30]"
+                    >
                       Aadhaar Card
                     </option>
 
-                    <option value="PAN Card" className="bg-[#101a30]">
+                    <option
+                      value="PAN Card"
+                      className="bg-[#101a30]"
+                    >
                       PAN Card
                     </option>
                   </select>
