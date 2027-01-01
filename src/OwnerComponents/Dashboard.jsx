@@ -31,89 +31,77 @@ import {
   Clock,
   Plus,
   Activity,
+  Copy,
 } from "lucide-react";
 
 const API_URL = "http://localhost:3000/api/auth/profile";
+const GENERATE_CODE_URL =
+  "http://localhost:3000/api/auth/generate-tenant-code";
+const LOGOUT_URL = "http://localhost:3000/api/auth/logout";
+
+const VERIFICATION_STORAGE_KEY = "tenantVerification";
+
+// Retrieve saved verification code from sessionStorage
+const getSavedVerificationCode = () => {
+  try {
+    const saved = sessionStorage.getItem(VERIFICATION_STORAGE_KEY);
+
+    if (!saved) return null;
+
+    const parsed = JSON.parse(saved);
+
+    if (
+      !parsed.code ||
+      !parsed.expiresAt ||
+      !Number.isFinite(new Date(parsed.expiresAt).getTime()) ||
+      new Date(parsed.expiresAt).getTime() <= Date.now()
+    ) {
+      sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+      return null;
+    }
+
+    return parsed;
+  } catch (error) {
+    sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+    return null;
+  }
+};
 
 const navigation = [
   {
     title: "OVERVIEW",
     items: [
-      {
-        name: "Dashboard",
-        path: "/owner/dashboard",
-        icon: LayoutDashboard,
-      },
+      { name: "Dashboard", path: "/owner/dashboard", icon: LayoutDashboard },
     ],
   },
   {
     title: "PROPERTY MANAGEMENT",
     items: [
-      {
-        name: "Properties",
-        path: "/owner/properties",
-        icon: Building2,
-      },
-      {
-        name: "Rooms & Beds",
-        path: "/owner/rooms",
-        icon: BedDouble,
-      },
-      {
-        name: "Tenants",
-        path: "/owner/tenants",
-        icon: Users,
-      },
+      { name: "Properties", path: "/owner/properties", icon: Building2 },
+      { name: "Rooms & Beds", path: "/owner/rooms", icon: BedDouble },
+      { name: "Tenants", path: "/owner/tenants", icon: Users },
     ],
   },
   {
     title: "FINANCE",
     items: [
-      {
-        name: "Rent & Payments",
-        path: "/owner/payments",
-        icon: Wallet,
-      },
-      {
-        name: "Expenses",
-        path: "/owner/expenses",
-        icon: Receipt,
-      },
-      {
-        name: "Reports",
-        path: "/owner/reports",
-        icon: ChartNoAxesCombined,
-      },
+      { name: "Rent & Payments", path: "/owner/payments", icon: Wallet },
+      { name: "Expenses", path: "/owner/expenses", icon: Receipt },
+      { name: "Reports", path: "/owner/reports", icon: ChartNoAxesCombined },
     ],
   },
   {
     title: "MANAGEMENT",
     items: [
-      {
-        name: "Complaints",
-        path: "/owner/complaints",
-        icon: Wrench,
-      },
-      {
-        name: "Staff",
-        path: "/owner/staff",
-        icon: UserRoundCog,
-      },
+      { name: "Complaints", path: "/owner/complaints", icon: Wrench },
+      { name: "Staff", path: "/owner/staff", icon: UserRoundCog },
     ],
   },
   {
     title: "PREFERENCES",
     items: [
-      {
-        name: "Settings",
-        path: "/owner/settings",
-        icon: Settings,
-      },
-      {
-        name: "Subscription",
-        path: "/owner/subscription",
-        icon: CreditCard,
-      },
+      { name: "Settings", path: "/owner/settings", icon: Settings },
+      { name: "Subscription", path: "/owner/subscription", icon: CreditCard },
     ],
   },
 ];
@@ -248,7 +236,6 @@ const colorStyles = {
 
 function OwnerDashboard() {
   const navigate = useNavigate();
-
   const profileMenuRef = useRef(null);
 
   const [owner, setOwner] = useState(null);
@@ -258,22 +245,51 @@ function OwnerDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
+  // Restore saved verification code when component mounts
+  const [savedVerification] = useState(() => getSavedVerificationCode());
+
+  const [verificationCode, setVerificationCode] = useState(
+    () => savedVerification?.code || ""
+  );
+
+  const [codeExpiresAt, setCodeExpiresAt] = useState(
+    () => savedVerification?.expiresAt || null
+  );
+
+  const [generatingCode, setGeneratingCode] = useState(false);
+  const [codeError, setCodeError] = useState("");
+
+  const [remainingSeconds, setRemainingSeconds] = useState(() => {
+    if (!savedVerification?.expiresAt) return 0;
+
+    return Math.max(
+      0,
+      Math.ceil(
+        (new Date(savedVerification.expiresAt).getTime() - Date.now()) /
+          1000
+      )
+    );
+  });
+
+  const [copied, setCopied] = useState(false);
+
   const currentPath = window.location.pathname;
 
   // Fetch owner profile
   useEffect(() => {
+    let isMounted = true;
+
     const fetchOwnerProfile = async () => {
       try {
         setProfileLoading(true);
         setProfileError("");
 
-        const response = await axios.get(
-          `${API_URL}`,
-          {
-            withCredentials: true,
-            timeout: 15000,
-          }
-        );
+        const response = await axios.get(API_URL, {
+          withCredentials: true,
+          timeout: 15000,
+        });
+
+        if (!isMounted) return;
 
         if (response.data.success) {
           setOwner(response.data.user);
@@ -281,7 +297,10 @@ function OwnerDashboard() {
           setProfileError("Unable to load owner profile.");
         }
       } catch (error) {
+        if (!isMounted) return;
+
         if (error.response?.status === 401) {
+          sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
           navigate("/login", { replace: true });
           return;
         }
@@ -297,11 +316,17 @@ function OwnerDashboard() {
           );
         }
       } finally {
-        setProfileLoading(false);
+        if (isMounted) {
+          setProfileLoading(false);
+        }
       }
     };
 
     fetchOwnerProfile();
+
+    return () => {
+      isMounted = false;
+    };
   }, [navigate]);
 
   // Close profile menu when clicking outside or pressing Escape
@@ -331,11 +356,129 @@ function OwnerDashboard() {
     };
   }, []);
 
+  // Generate tenant verification code
+  const handleGenerateCode = async () => {
+    try {
+      setGeneratingCode(true);
+      setCodeError("");
+      setCopied(false);
+
+      const response = await axios.post(
+        GENERATE_CODE_URL,
+        {},
+        {
+          withCredentials: true,
+          timeout: 15000,
+        }
+      );
+
+      if (response.data.success) {
+        const generatedCode = String(response.data.code || "");
+        const expiresAt = response.data.expiresAt;
+
+        const expiryTime = new Date(expiresAt).getTime();
+
+        if (
+          !/^\d{6}$/.test(generatedCode) ||
+          !expiresAt ||
+          !Number.isFinite(expiryTime) ||
+          expiryTime <= Date.now()
+        ) {
+          setCodeError(
+            "The server did not return a valid verification code."
+          );
+          return;
+        }
+
+        // Save code and original expiry time
+        sessionStorage.setItem(
+          VERIFICATION_STORAGE_KEY,
+          JSON.stringify({
+            code: generatedCode,
+            expiresAt,
+          })
+        );
+
+        setVerificationCode(generatedCode);
+        setCodeExpiresAt(expiresAt);
+
+        setRemainingSeconds(
+          Math.max(
+            0,
+            Math.ceil((expiryTime - Date.now()) / 1000)
+          )
+        );
+      } else {
+        setCodeError(
+          response.data.message || "Code generation failed."
+        );
+      }
+    } catch (error) {
+      console.error(
+        "Generate Code Error:",
+        error.response?.data || error
+      );
+
+      setCodeError(
+        error.response?.data?.message ||
+          "Unable to generate verification code. Please try again."
+      );
+
+      if (error.response?.status === 401) {
+        sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+        navigate("/login", { replace: true });
+      }
+    } finally {
+      setGeneratingCode(false);
+    }
+  };
+
+  // Verification code countdown
+  useEffect(() => {
+    if (!codeExpiresAt) return;
+
+    const updateCountdown = () => {
+      const expiryTime = new Date(codeExpiresAt).getTime();
+
+      const remaining = Math.max(
+        0,
+        Math.ceil((expiryTime - Date.now()) / 1000)
+      );
+
+      setRemainingSeconds(remaining);
+
+      if (remaining <= 0) {
+        setVerificationCode("");
+        setCopied(false);
+
+        sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
+      }
+    };
+
+    updateCountdown();
+
+    const interval = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(interval);
+  }, [codeExpiresAt]);
+
+  // Copy verification code
+  const handleCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(verificationCode);
+      setCopied(true);
+
+      setTimeout(() => setCopied(false), 2000);
+    } catch (error) {
+      setCodeError("Unable to copy the code.");
+    }
+  };
+
   // Logout
   const handleLogout = async () => {
     try {
       await axios.post(
-        `http://localhost:3000/api/auth/logout`,
+        LOGOUT_URL,
         {},
         {
           withCredentials: true,
@@ -344,6 +487,7 @@ function OwnerDashboard() {
     } catch (error) {
       // Redirect even if logout API fails.
     } finally {
+      sessionStorage.removeItem(VERIFICATION_STORAGE_KEY);
       navigate("/login", { replace: true });
     }
   };
@@ -362,7 +506,6 @@ function OwnerDashboard() {
 
   return (
     <div className="min-h-screen bg-[#070B14] text-white">
-
       {/* Background Effects */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/5 blur-[120px]" />
@@ -383,7 +526,6 @@ function OwnerDashboard() {
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-
         {/* Logo */}
         <div className="flex h-[82px] items-center justify-between border-b border-white/[0.07] px-6">
           <Link
@@ -399,7 +541,6 @@ function OwnerDashboard() {
               <h1 className="text-xl font-bold tracking-wide">
                 PG<span className="text-cyan-400">Manager</span>
               </h1>
-
               <p className="text-[10px] tracking-[3px] text-slate-500">
                 OWNER CONSOLE
               </p>
@@ -418,7 +559,6 @@ function OwnerDashboard() {
         <div className="flex-1 overflow-y-auto px-4 py-6">
           {navigation.map((section) => (
             <div key={section.title} className="mb-7">
-
               <p className="mb-3 px-3 text-[10px] font-bold tracking-[2px] text-slate-600">
                 {section.title}
               </p>
@@ -448,9 +588,7 @@ function OwnerDashboard() {
                         }
                       />
 
-                      <span className="font-medium">
-                        {item.name}
-                      </span>
+                      <span className="font-medium">{item.name}</span>
 
                       {active && (
                         <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
@@ -466,7 +604,6 @@ function OwnerDashboard() {
         {/* Sidebar Owner Profile */}
         <div className="border-t border-white/[0.07] p-4">
           <div className="flex items-center gap-3">
-
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 font-bold text-cyan-300">
               {profileLoading ? "..." : ownerInitials || "O"}
             </div>
@@ -494,12 +631,9 @@ function OwnerDashboard() {
 
       {/* Main Content */}
       <main className="relative min-h-screen lg:ml-[270px]">
-
         {/* Topbar */}
         <header className="sticky top-0 z-30 flex h-[82px] items-center justify-between border-b border-white/[0.07] bg-[#070B14]/90 px-4 backdrop-blur-xl sm:px-7 lg:px-9">
-
           <div className="flex items-center gap-3">
-
             <button
               onClick={() => setSidebarOpen(true)}
               className="rounded-lg border border-white/10 p-2 text-slate-300 lg:hidden"
@@ -511,7 +645,6 @@ function OwnerDashboard() {
               <p className="text-xs text-slate-500">
                 OWNER CONSOLE / OVERVIEW
               </p>
-
               <h2 className="text-lg font-bold tracking-wide sm:text-xl">
                 Dashboard
               </h2>
@@ -519,17 +652,14 @@ function OwnerDashboard() {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4">
-
             {/* Search */}
             <div className="hidden items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 md:flex">
               <Search size={16} className="text-slate-500" />
-
               <input
                 type="text"
                 placeholder="Search anything..."
                 className="w-36 bg-transparent text-xs text-white outline-none placeholder:text-slate-600"
               />
-
               <span className="rounded border border-white/10 px-1.5 py-0.5 text-[9px] text-slate-500">
                 /
               </span>
@@ -537,7 +667,6 @@ function OwnerDashboard() {
 
             {/* Owner Profile Dropdown */}
             <div className="relative" ref={profileMenuRef}>
-
               <button
                 onClick={() => setProfileMenuOpen(!profileMenuOpen)}
                 className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1.5 pr-2 transition hover:border-cyan-400/30"
@@ -556,10 +685,7 @@ function OwnerDashboard() {
 
               {profileMenuOpen && (
                 <div className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-white/10 bg-[#111A2B] shadow-2xl shadow-black/40">
-
-                  {/* Dropdown Header */}
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-
                     <p className="text-xs font-semibold tracking-wide text-slate-300">
                       OWNER ACCOUNT
                     </p>
@@ -571,12 +697,9 @@ function OwnerDashboard() {
                     >
                       <X size={17} />
                     </button>
-
                   </div>
 
-                  {/* Profile Details */}
                   <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
-
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-sm font-bold">
                       {ownerInitials || "O"}
                     </div>
@@ -585,17 +708,13 @@ function OwnerDashboard() {
                       <p className="truncate text-sm font-semibold text-white">
                         {ownerName}
                       </p>
-
                       <p className="truncate text-xs text-slate-500">
                         {owner?.mobile || "Mobile number unavailable"}
                       </p>
                     </div>
-
                   </div>
 
-                  {/* Dropdown Options */}
                   <div className="p-2">
-
                     <Link
                       to="/owner/profile"
                       onClick={() => setProfileMenuOpen(false)}
@@ -621,10 +740,8 @@ function OwnerDashboard() {
                       <LogOut size={17} />
                       Logout
                     </button>
-
                   </div>
 
-                  {/* Close Option */}
                   <div className="border-t border-white/10 p-2">
                     <button
                       onClick={() => setProfileMenuOpen(false)}
@@ -634,7 +751,6 @@ function OwnerDashboard() {
                       Close Menu
                     </button>
                   </div>
-
                 </div>
               )}
             </div>
@@ -643,14 +759,11 @@ function OwnerDashboard() {
 
         {/* Dashboard Body */}
         <div className="mx-auto max-w-[1600px] px-4 py-7 sm:px-7 lg:px-9">
-
           {/* Welcome Section */}
           <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
             <div>
               <div className="mb-2 flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-
                 <span className="text-[10px] font-bold tracking-[2px] text-emerald-400">
                   SYSTEM OPERATIONAL
                 </span>
@@ -668,17 +781,13 @@ function OwnerDashboard() {
               </p>
 
               {profileError && (
-                <p className="mt-2 text-xs text-red-400">
-                  {profileError}
-                </p>
+                <p className="mt-2 text-xs text-red-400">{profileError}</p>
               )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-
               <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-slate-400">
                 <CalendarDays size={16} className="text-cyan-400" />
-
                 {new Date().toLocaleDateString("en-IN", {
                   day: "2-digit",
                   month: "short",
@@ -698,21 +807,16 @@ function OwnerDashboard() {
 
           {/* Business Profile */}
           <div className="mb-7 overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-r from-[#10243A] via-[#101C32] to-[#15152C] p-5 sm:p-6">
-
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
               <div>
                 <div className="mb-2 flex items-center gap-2">
                   <ShieldCheck size={16} className="text-cyan-400" />
-
                   <span className="text-[10px] font-bold tracking-[2px] text-cyan-300">
                     BUSINESS PROFILE
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold">
-                  {propertyName}
-                </h3>
+                <h3 className="text-xl font-bold">{propertyName}</h3>
 
                 <p className="mt-1 text-xs text-slate-400">
                   {owner?.city || "Location not available"}
@@ -730,13 +834,99 @@ function OwnerDashboard() {
                 View Owner Profile
                 <ChevronRight size={15} />
               </Link>
-
             </div>
+          </div>
+
+          {/* Tenant Verification Code */}
+          <div className="mb-8 overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0D1423] p-5 sm:p-6">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+              <div>
+                <div className="mb-2 flex items-center gap-2">
+                  <ShieldCheck size={17} className="text-cyan-400" />
+                  <span className="text-[10px] font-bold tracking-[2px] text-cyan-300">
+                    TENANT VERIFICATION
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold">
+                  Tenant Registration Code
+                </h3>
+
+                <p className="mt-1 max-w-lg text-xs leading-5 text-slate-500">
+                  Generate a secure 6-digit code and share it with your tenant
+                  to verify their registration.
+                </p>
+              </div>
+
+              <button
+                onClick={handleGenerateCode}
+                disabled={generatingCode}
+                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-xs font-bold text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Plus size={16} />
+                {generatingCode ? "Generating..." : "Generate Code"}
+              </button>
+            </div>
+
+            {verificationCode && remainingSeconds > 0 && (
+              <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.04] p-5">
+                <p className="text-[10px] font-semibold tracking-[2px] text-slate-500">
+                  YOUR VERIFICATION CODE
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex gap-2">
+                    {verificationCode.split("").map((digit, index) => (
+                      <div
+                        key={index}
+                        className="flex h-12 w-10 items-center justify-center rounded-lg border border-cyan-400/20 bg-[#111A2B] text-xl font-bold text-cyan-300 sm:h-14 sm:w-12 sm:text-2xl"
+                      >
+                        {digit}
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={handleCopyCode}
+                    className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
+                  >
+                    <Copy size={15} />
+                    {copied ? "Copied!" : "Copy Code"}
+                  </button>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4">
+                  <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <Clock size={15} className="text-orange-400" />
+                    Expires in
+                  </div>
+
+                  <span className="text-sm font-bold tabular-nums text-orange-400">
+                    {String(Math.floor(remainingSeconds / 60)).padStart(2, "0")}:
+                    {String(remainingSeconds % 60).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-[10px] text-slate-500">
+                  This code can only be used within five minutes.
+                </p>
+              </div>
+            )}
+
+            {codeExpiresAt && remainingSeconds === 0 && (
+              <p className="mt-5 text-xs text-orange-400">
+                Your previous verification code has expired. Generate a new
+                code to continue.
+              </p>
+            )}
+
+            {codeError && (
+              <p className="mt-4 text-xs text-red-400">{codeError}</p>
+            )}
           </div>
 
           {/* Statistics */}
           <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
             {statistics.map((stat) => {
               const Icon = stat.icon;
               const styles = colorStyles[stat.color];
@@ -746,7 +936,6 @@ function OwnerDashboard() {
                   key={stat.title}
                   className={`group rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 transition duration-300 hover:-translate-y-1 ${styles.glow}`}
                 >
-
                   <div className="mb-5 flex items-center justify-between">
                     <div
                       className={`flex h-11 w-11 items-center justify-center rounded-xl ${styles.icon}`}
@@ -784,23 +973,18 @@ function OwnerDashboard() {
                       {stat.change}
                     </span>
                   </div>
-
                 </div>
               );
             })}
-
           </div>
 
           {/* Revenue and Occupancy */}
           <div className="mb-8 grid grid-cols-1 gap-5 xl:grid-cols-3">
-
             {/* Revenue Chart */}
             <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6 xl:col-span-2">
-
               <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="font-bold">Revenue Overview</h3>
-
                   <p className="mt-1 text-xs text-slate-500">
                     Monthly revenue performance
                   </p>
@@ -853,15 +1037,12 @@ function OwnerDashboard() {
                 <span className="h-2 w-2 rounded-sm bg-cyan-400" />
                 Revenue collected
               </div>
-
             </div>
 
             {/* Occupancy */}
             <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6">
-
               <div className="mb-6">
                 <h3 className="font-bold">Occupancy Overview</h3>
-
                 <p className="mt-1 text-xs text-slate-500">
                   Current bed availability
                 </p>
@@ -877,7 +1058,6 @@ function OwnerDashboard() {
                 >
                   <div className="absolute inset-3 flex flex-col items-center justify-center rounded-full bg-[#0D1423]">
                     <span className="text-4xl font-bold">86%</span>
-
                     <span className="mt-1 text-[10px] text-slate-500">
                       Occupancy
                     </span>
@@ -886,13 +1066,11 @@ function OwnerDashboard() {
               </div>
 
               <div className="mt-7 space-y-4">
-
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs text-slate-400">
                     <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
                     Occupied Beds
                   </div>
-
                   <span className="text-sm font-semibold">110</span>
                 </div>
 
@@ -901,7 +1079,6 @@ function OwnerDashboard() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#263449]" />
                     Vacant Beds
                   </div>
-
                   <span className="text-sm font-semibold">18</span>
                 </div>
 
@@ -909,26 +1086,19 @@ function OwnerDashboard() {
                   <span className="text-xs text-slate-500">
                     Total Capacity
                   </span>
-
                   <span className="text-sm font-bold">128 Beds</span>
                 </div>
-
               </div>
             </div>
-
           </div>
 
           {/* Payments and Activity */}
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-
             {/* Recent Payments */}
             <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0D1423] xl:col-span-2">
-
               <div className="flex items-center justify-between border-b border-white/[0.07] p-5 sm:px-6">
-
                 <div>
                   <h3 className="font-bold">Recent Payments</h3>
-
                   <p className="mt-1 text-xs text-slate-500">
                     Latest tenant transactions
                   </p>
@@ -941,12 +1111,10 @@ function OwnerDashboard() {
                   View All
                   <ArrowUpRight size={14} />
                 </Link>
-
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[580px] text-left">
-
                   <thead>
                     <tr className="border-b border-white/[0.05] text-[10px] uppercase tracking-wider text-slate-600">
                       <th className="px-6 py-4 font-medium">Tenant</th>
@@ -972,7 +1140,6 @@ function OwnerDashboard() {
                               <p className="text-xs font-semibold">
                                 {payment.name}
                               </p>
-
                               <p className="mt-1 text-[10px] text-slate-600">
                                 {payment.property}
                               </p>
@@ -994,8 +1161,8 @@ function OwnerDashboard() {
                               payment.status === "Paid"
                                 ? "bg-emerald-400/10 text-emerald-400"
                                 : payment.status === "Pending"
-                                ? "bg-orange-400/10 text-orange-400"
-                                : "bg-red-400/10 text-red-400"
+                                  ? "bg-orange-400/10 text-orange-400"
+                                  : "bg-red-400/10 text-red-400"
                             }`}
                           >
                             {payment.status}
@@ -1004,18 +1171,15 @@ function OwnerDashboard() {
                       </tr>
                     ))}
                   </tbody>
-
                 </table>
               </div>
             </div>
 
             {/* Recent Activity */}
             <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6">
-
               <div className="mb-6 flex items-center justify-between">
                 <div>
                   <h3 className="font-bold">Recent Activity</h3>
-
                   <p className="mt-1 text-xs text-slate-500">
                     Latest business updates
                   </p>
@@ -1039,8 +1203,8 @@ function OwnerDashboard() {
                             activity.color === "cyan"
                               ? "bg-cyan-400/10 text-cyan-400"
                               : activity.color === "green"
-                              ? "bg-emerald-400/10 text-emerald-400"
-                              : "bg-orange-400/10 text-orange-400"
+                                ? "bg-emerald-400/10 text-emerald-400"
+                                : "bg-orange-400/10 text-orange-400"
                           }`}
                         >
                           <Icon size={17} />
@@ -1077,13 +1241,11 @@ function OwnerDashboard() {
                 View All Activity
                 <ChevronRight size={14} />
               </Link>
-
             </div>
           </div>
 
           {/* Footer */}
           <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-white/[0.07] py-6 text-[10px] text-slate-600 sm:flex-row">
-
             <p>
               © {new Date().getFullYear()} PGManager. All rights reserved.
             </p>
@@ -1092,9 +1254,7 @@ function OwnerDashboard() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Secure Owner Console
             </p>
-
           </footer>
-
         </div>
       </main>
     </div>
