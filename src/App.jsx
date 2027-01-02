@@ -12,6 +12,9 @@ import TenantDashboard from "./TenenatComponents/TenantDashboard";
 
 import ProtectedRoute from "./OwnerComponents/ProtectedRoute";
 import ContactUs from "./ContactUs";
+import AddProperties from "./OwnerComponents/AddProperties";
+import RoomsBeds from "./OwnerComponents/RoomsBeds";
+import AllProperties from "./OwnerComponents/AllProperties";
 
 function App() {
   return (
@@ -32,7 +35,11 @@ function App() {
 
         {/* Protected Owner Routes */}
         <Route element={<ProtectedRoute allowedRole="owner" />}>
-          <Route path="/owner/*" element={<Dashboard />} />
+          <Route path="/owner/*" element={<Dashboard />}>
+            <Route path="properties/add" element={<AddProperties />} />
+            <Route path="properties/rooms" element={<RoomsBeds />} />   
+            <Route path="properties/allproperties" element={<AllProperties />} /> 
+          </Route>
         </Route>
 
         <Route element={<ProtectedRoute allowedRole="tenant" />}>
