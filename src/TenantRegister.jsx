@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -254,7 +253,6 @@ function TenantRegister() {
     const email = formData.email.trim();
     const homeAddress = formData.homeAddress.trim();
 
-    // Full Name
     if (!fullName) {
       newErrors.fullName = "Please enter your full name.";
     } else if (fullName.length < 2 || fullName.length > 80) {
@@ -262,14 +260,12 @@ function TenantRegister() {
         "Name must be between 2 and 80 characters.";
     }
 
-    // Email
     if (!email) {
       newErrors.email = "Please enter your email address.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    // Contact Number
     if (!formData.contactNumber) {
       newErrors.contactNumber =
         "Please enter your contact number.";
@@ -278,7 +274,6 @@ function TenantRegister() {
         "Please enter a valid 10-digit Indian mobile number.";
     }
 
-    // Emergency Contact Number
     if (!formData.emergencyContactNumber) {
       newErrors.emergencyContactNumber =
         "Please enter an emergency contact number.";
@@ -289,7 +284,6 @@ function TenantRegister() {
         "Please enter a valid 10-digit Indian mobile number.";
     }
 
-    // Home Address
     if (!homeAddress) {
       newErrors.homeAddress =
         "Please enter your home address.";
@@ -301,13 +295,11 @@ function TenantRegister() {
         "Home address cannot exceed 500 characters.";
     }
 
-    // Password
     if (!passwordValid) {
       newErrors.password =
         "Use at least 8 characters with uppercase, lowercase, number and special character.";
     }
 
-    // Confirm Password
     if (!formData.confirmPassword) {
       newErrors.confirmPassword =
         "Please confirm your password.";
@@ -316,19 +308,16 @@ function TenantRegister() {
         "Passwords do not match.";
     }
 
-    // ID Proof Type
     if (!formData.idProofType) {
       newErrors.idProofType =
         "Please select your ID proof type.";
     }
 
-    // Front Image
     if (!formData.idProofFront) {
       newErrors.idProofFront =
         "Please upload the front side of your ID proof.";
     }
 
-    // Back Image
     if (!formData.idProofBack) {
       newErrors.idProofBack =
         "Please upload the back side of your ID proof.";
@@ -369,13 +358,11 @@ function TenantRegister() {
         formData.email.trim().toLowerCase()
       );
 
-      // Tenant's personal contact number
       payload.append(
         "contactNumber",
         formData.contactNumber
       );
 
-      // Emergency contact number
       payload.append(
         "emergencyContactNumber",
         formData.emergencyContactNumber
@@ -446,22 +433,22 @@ function TenantRegister() {
   };
 
   // ============================================
-  // STYLING
+  // ARCTIC SKY LIGHT THEME
   // ============================================
 
   const inputClass = (field) =>
-    `w-full rounded-xl border bg-[#101a30] px-4 py-3 text-white outline-none transition-all duration-300 ${
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 outline-none transition-all duration-200 ${
       errors[field]
-        ? "border-red-500 focus:ring-2 focus:ring-red-500/20"
-        : "border-cyan-500/20 hover:border-cyan-400/50 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+        ? "border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-100"
+        : "border-slate-200 hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
     }`;
 
   const labelClass =
-    "mb-2 block text-sm font-semibold text-slate-300";
+    "mb-2 block text-sm font-semibold text-slate-700";
 
   const ErrorText = ({ name }) =>
     errors[name] ? (
-      <p className="mt-1.5 text-xs text-red-400" role="alert">
+      <p className="mt-1.5 text-xs font-medium text-red-500" role="alert">
         {errors[name]}
       </p>
     ) : null;
@@ -499,24 +486,25 @@ function TenantRegister() {
         {label} *
       </label>
 
-      <div className="rounded-xl border border-dashed border-cyan-500/30 bg-[#101a30] p-4 transition hover:border-cyan-400/60">
+      <div className="rounded-2xl border border-dashed border-blue-200 bg-[#F8FBFF] p-4 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50/60">
         {previews[field] ? (
           <div className="space-y-3">
             <img
               src={previews[field]}
               alt={`${label} preview`}
-              className="h-40 w-full rounded-lg object-contain"
+              className="h-40 w-full rounded-xl border border-slate-200 bg-white object-contain"
             />
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-emerald-400">
-                ✓ Image selected
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                <span>✓</span>
+                Image selected
               </span>
 
               <button
                 type="button"
                 onClick={() => removeFile(field)}
-                className="text-xs font-semibold text-red-400 hover:text-red-300"
+                className="text-xs font-semibold text-red-500 transition hover:text-red-700"
               >
                 Remove image
               </button>
@@ -525,11 +513,13 @@ function TenantRegister() {
         ) : (
           <label
             htmlFor={field}
-            className="flex cursor-pointer flex-col items-center justify-center py-5 text-center"
+            className="flex cursor-pointer flex-col items-center justify-center rounded-xl py-6 text-center transition hover:bg-blue-50"
           >
-            <span className="mb-3 text-3xl">📁</span>
+            <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-2xl">
+              📁
+            </span>
 
-            <span className="text-sm font-semibold text-cyan-300">
+            <span className="text-sm font-bold text-blue-700">
               Click to upload image
             </span>
 
@@ -557,12 +547,12 @@ function TenantRegister() {
   // ============================================
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#070b18] px-4 py-8 text-white sm:px-6 sm:py-12">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4FAFF] px-4 py-8 text-slate-800 sm:px-6 sm:py-12">
       <style>{`
         @keyframes fadeUp {
           from {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(18px);
           }
           to {
             opacity: 1;
@@ -574,61 +564,102 @@ function TenantRegister() {
           animation: fadeUp 0.55s ease-out both;
         }
 
-        .neon-card {
-          background: linear-gradient(145deg, #111b31, #0a1122);
-          border: 1px solid rgba(34, 211, 238, 0.16);
-          box-shadow: 0 0 40px rgba(0, 0, 0, 0.35);
+        .arctic-card {
+          background: rgba(255, 255, 255, 0.96);
+          border: 1px solid rgba(191, 219, 254, 0.75);
+          box-shadow:
+            0 20px 60px rgba(37, 99, 235, 0.07),
+            0 4px 14px rgba(59, 130, 246, 0.04);
         }
 
-        .neon-button {
-          background: linear-gradient(100deg, #0891b2, #2563eb 55%, #7c3aed);
-          box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+        .arctic-button {
+          background: linear-gradient(110deg, #2563EB, #3B82F6 55%, #38BDF8);
+          box-shadow: 0 8px 22px rgba(37, 99, 235, 0.20);
+          transition: all 0.25s ease;
         }
 
-        .neon-button:hover:not(:disabled) {
-          box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+        .arctic-button:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+        }
+
+        .arctic-button:active:not(:disabled) {
+          transform: translateY(0);
+        }
+
+        .arctic-button:disabled {
+          box-shadow: none;
+        }
+
+        .arctic-input:-webkit-autofill,
+        .arctic-input:-webkit-autofill:hover,
+        .arctic-input:-webkit-autofill:focus {
+          -webkit-text-fill-color: #1e293b;
+          transition: background-color 9999s ease-in-out 0s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .tenant-fade-up {
+            animation: none;
+          }
+
+          .arctic-button {
+            transition: none;
+          }
         }
       `}</style>
 
-      {/* Background */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(34,211,238,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.04) 1px, transparent 1px)",
-          backgroundSize: "45px 45px",
-        }}
-      />
+      {/* Background atmosphere */}
+      <div className="pointer-events-none absolute inset-0">
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(96,165,250,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.055) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
 
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-sky-300/20 blur-[110px]" />
 
-      <div className="pointer-events-none absolute -right-40 top-40 h-96 w-96 rounded-full bg-purple-600/10 blur-[130px]" />
+        <div className="absolute -right-40 top-40 h-96 w-96 rounded-full bg-blue-300/20 blur-[120px]" />
+
+        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-cyan-200/20 blur-[120px]" />
+      </div>
 
       <div className="relative z-10 mx-auto max-w-xl">
         {/* Back */}
         <div className="mb-7">
           <Link
             to="/get-started"
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-400 transition hover:text-cyan-300"
+            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-slate-500 transition hover:bg-white hover:text-blue-600 hover:shadow-sm"
           >
-            ← Go back
+            <span>←</span>
+            Go back
           </Link>
         </div>
 
         {/* Header */}
         <div className="mb-9 text-center tenant-fade-up">
-          <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-400/20 to-purple-600/20 text-4xl">
+          <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-blue-50 to-sky-100 text-4xl shadow-[0_10px_30px_rgba(59,130,246,0.12)]">
             🏠
           </div>
 
-          <h1 className="text-3xl font-extrabold sm:text-4xl">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-1.5 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-sky-500" />
+            <span className="text-xs font-bold tracking-wide text-blue-700">
+              PGManager Registration
+            </span>
+          </div>
+
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             Tenant{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 bg-clip-text text-transparent">
               Registration
             </span>
           </h1>
 
-          <p className="mt-3 text-sm text-slate-400">
+          <p className="mt-3 text-sm leading-6 text-slate-500">
             Join your PG and manage your stay from one place.
           </p>
         </div>
@@ -643,10 +674,10 @@ function TenantRegister() {
               <React.Fragment key={label}>
                 <div className="flex flex-col items-center gap-2">
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-bold ${
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-bold transition-all duration-300 ${
                       active
-                        ? "border-cyan-400/60 bg-gradient-to-br from-cyan-500 to-blue-600 text-white"
-                        : "border-slate-700 bg-slate-800 text-slate-500"
+                        ? "border-blue-500 bg-gradient-to-br from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-200"
+                        : "border-slate-200 bg-white text-slate-400"
                     }`}
                   >
                     {step > number ? "✓" : number}
@@ -654,7 +685,7 @@ function TenantRegister() {
 
                   <span
                     className={`text-xs font-semibold ${
-                      active ? "text-cyan-300" : "text-slate-500"
+                      active ? "text-blue-700" : "text-slate-400"
                     }`}
                   >
                     {label}
@@ -663,8 +694,8 @@ function TenantRegister() {
 
                 {number !== 2 && (
                   <div
-                    className={`mb-6 h-[2px] w-12 sm:w-20 ${
-                      step > number ? "bg-cyan-400" : "bg-slate-700"
+                    className={`mb-6 h-[2px] w-12 rounded-full transition-colors duration-300 sm:w-20 ${
+                      step > number ? "bg-blue-500" : "bg-blue-100"
                     }`}
                   />
                 )}
@@ -674,20 +705,20 @@ function TenantRegister() {
         </div>
 
         {/* Main Card */}
-        <div className="neon-card rounded-3xl p-5 sm:p-8">
+        <div className="arctic-card rounded-3xl p-5 sm:p-8">
           {/* STEP 1 */}
           {step === 1 && (
             <form onSubmit={verifyOwnerCode} className="tenant-fade-up">
               <div className="mb-7">
-                <p className="mb-3 text-xs font-bold tracking-wider text-cyan-300">
+                <p className="mb-3 text-xs font-bold tracking-[0.16em] text-blue-600">
                   STEP 01 / 02
                 </p>
 
-                <h2 className="text-xl font-bold">
+                <h2 className="text-xl font-extrabold text-slate-900">
                   Verify Your PG Owner
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-slate-400">
+                <p className="mt-2 text-sm leading-6 text-slate-500">
                   Ask your PG owner for the six-digit verification code
                   displayed in their dashboard.
                 </p>
@@ -720,7 +751,7 @@ function TenantRegister() {
 
               <ErrorText name="ownerCode" />
 
-              <p className="mt-3 text-xs leading-5 text-slate-500">
+              <p className="mt-3 text-xs leading-5 text-slate-400">
                 This verification code expires after five minutes.
                 Ask your owner to generate a new code if it expires.
               </p>
@@ -728,7 +759,7 @@ function TenantRegister() {
               <button
                 type="submit"
                 disabled={loading || ownerCode.length !== 6}
-                className="neon-button mt-8 w-full rounded-xl px-6 py-4 font-bold disabled:cursor-not-allowed disabled:opacity-50"
+                className="arctic-button mt-8 w-full rounded-xl px-6 py-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? "Verifying Owner..." : "Verify Owner →"}
               </button>
@@ -739,34 +770,43 @@ function TenantRegister() {
           {step === 2 && (
             <form onSubmit={handleRegister} className="tenant-fade-up">
               <div className="mb-7">
-                <p className="mb-3 text-xs font-bold tracking-wider text-cyan-300">
+                <p className="mb-3 text-xs font-bold tracking-[0.16em] text-blue-600">
                   STEP 02 / 02
                 </p>
 
-                <h2 className="text-xl font-bold">
+                <h2 className="text-xl font-extrabold text-slate-900">
                   Create Your Account
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-slate-400">
+                <p className="mt-2 text-sm leading-6 text-slate-500">
                   Your PG owner has been verified. Complete your account
                   details and upload your identity proof.
                 </p>
               </div>
 
               {/* Verified Owner */}
-              <div className="mb-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4">
-                <p className="font-bold text-emerald-400">
-                  ✓ Owner Verified
-                </p>
+              <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
+                    ✓
+                  </span>
+
+                  <p className="font-bold text-emerald-700">
+                    Owner Verified
+                  </p>
+                </div>
 
                 {verifiedOwner?.pgName && (
-                  <p className="mt-2 text-sm text-slate-300">
-                    PG: {verifiedOwner.pgName}
+                  <p className="mt-3 text-sm text-slate-600">
+                    PG:{" "}
+                    <span className="font-semibold text-slate-800">
+                      {verifiedOwner.pgName}
+                    </span>
                   </p>
                 )}
 
                 {verifiedOwner?.fullName && (
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="mt-1 text-sm text-slate-500">
                     Owner: {verifiedOwner.fullName}
                   </p>
                 )}
@@ -833,7 +873,7 @@ function TenantRegister() {
                   className={inputClass("contactNumber")}
                 />
 
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Enter your personal mobile number for account
                   communication.
                 </p>
@@ -863,7 +903,7 @@ function TenantRegister() {
                   className={inputClass("emergencyContactNumber")}
                 />
 
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-slate-400">
                   Enter a family member's or trusted person's mobile number.
                 </p>
 
@@ -890,11 +930,11 @@ function TenantRegister() {
                 />
 
                 <div className="mt-2 flex justify-between gap-3">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     Enter your permanent residential address.
                   </p>
 
-                  <p className="shrink-0 text-xs text-slate-500">
+                  <p className="shrink-0 text-xs text-slate-400">
                     {formData.homeAddress.length}/500
                   </p>
                 </div>
@@ -919,17 +959,26 @@ function TenantRegister() {
                   className={inputClass("password")}
                 />
 
-                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-2 rounded-xl bg-[#F8FBFF] p-4 sm:grid-cols-2">
                   {passwordRules.map((rule) => (
                     <p
                       key={rule.label}
-                      className={`flex items-center gap-2 text-xs ${
+                      className={`flex items-center gap-2 text-xs font-medium ${
                         rule.valid
-                          ? "text-emerald-400"
-                          : "text-slate-500"
+                          ? "text-emerald-600"
+                          : "text-slate-400"
                       }`}
                     >
-                      <span>{rule.valid ? "✓" : "○"}</span>
+                      <span
+                        className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] ${
+                          rule.valid
+                            ? "bg-emerald-100"
+                            : "bg-slate-100"
+                        }`}
+                      >
+                        {rule.valid ? "✓" : "○"}
+                      </span>
+
                       {rule.label}
                     </p>
                   ))}
@@ -960,10 +1009,10 @@ function TenantRegister() {
 
                 {formData.confirmPassword && (
                   <p
-                    className={`mt-2 text-xs ${
+                    className={`mt-2 text-xs font-semibold ${
                       passwordsMatch
-                        ? "text-emerald-400"
-                        : "text-red-400"
+                        ? "text-emerald-600"
+                        : "text-red-500"
                     }`}
                   >
                     {passwordsMatch
@@ -976,15 +1025,21 @@ function TenantRegister() {
               </div>
 
               {/* ID PROOF */}
-              <div className="mb-7 border-t border-slate-700/60 pt-6">
-                <h3 className="mb-2 text-lg font-bold">
-                  Identity Verification
-                </h3>
+              <div className="mb-7 border-t border-blue-100 pt-7">
+                <div className="mb-5">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-xl">
+                    🪪
+                  </div>
 
-                <p className="mb-5 text-xs leading-5 text-slate-400">
-                  Select one identity document and upload clear photos
-                  of both its front and back sides.
-                </p>
+                  <h3 className="text-lg font-extrabold text-slate-900">
+                    Identity Verification
+                  </h3>
+
+                  <p className="mt-2 text-xs leading-5 text-slate-500">
+                    Select one identity document and upload clear photos
+                    of both its front and back sides.
+                  </p>
+                </div>
 
                 {/* ID Proof Type */}
                 <div className="mb-5">
@@ -999,20 +1054,20 @@ function TenantRegister() {
                     onChange={handleFormChange}
                     className={inputClass("idProofType")}
                   >
-                    <option value="" className="bg-[#101a30]">
+                    <option value="" className="bg-white text-slate-800">
                       Select your ID proof
                     </option>
 
                     <option
                       value="Aadhaar Card"
-                      className="bg-[#101a30]"
+                      className="bg-white text-slate-800"
                     >
                       Aadhaar Card
                     </option>
 
                     <option
                       value="PAN Card"
-                      className="bg-[#101a30]"
+                      className="bg-white text-slate-800"
                     >
                       PAN Card
                     </option>
@@ -1033,16 +1088,20 @@ function TenantRegister() {
                   "Back Side Photo"
                 )}
 
-                <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3">
-                  <p className="text-xs leading-5 text-amber-300">
-                    Please upload clear, readable images. Your identity
-                    documents contain sensitive personal information.
-                    They should only be accessible to authorised users.
-                  </p>
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                  <div className="flex items-start gap-3">
+                    <span className="text-lg">🔒</span>
+
+                    <p className="text-xs leading-5 text-amber-800">
+                      Please upload clear, readable images. Your identity
+                      documents contain sensitive personal information.
+                      They should only be accessible to authorised users.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <p className="mb-6 text-xs leading-5 text-slate-500">
+              <p className="mb-6 rounded-xl bg-blue-50/70 px-4 py-3 text-xs leading-5 text-slate-500">
                 Your tenant account will be associated with the verified
                 PG owner.
               </p>
@@ -1051,7 +1110,7 @@ function TenantRegister() {
               <button
                 type="submit"
                 disabled={loading || !!successMessage}
-                className="neon-button w-full rounded-xl px-6 py-4 font-bold disabled:cursor-not-allowed disabled:opacity-50"
+                className="arctic-button w-full rounded-xl px-6 py-4 font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading
                   ? "Creating Account..."
@@ -1069,7 +1128,7 @@ function TenantRegister() {
                   setErrors({});
                   clearMessages();
                 }}
-                className="mt-6 w-full text-sm font-semibold text-slate-400 transition hover:text-cyan-300"
+                className="mt-6 w-full rounded-xl py-2 text-sm font-semibold text-slate-500 transition hover:text-blue-600 disabled:cursor-not-allowed"
               >
                 ← Back to Owner Verification
               </button>
@@ -1079,30 +1138,36 @@ function TenantRegister() {
           {/* API Error */}
           {apiError && (
             <div
-              className="mt-5 rounded-xl border border-red-400/25 bg-red-500/10 p-4 text-sm text-red-300"
+              className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700"
               role="alert"
             >
-              ! {apiError}
+              <div className="flex items-start gap-2">
+                <span>!</span>
+                <span>{apiError}</span>
+              </div>
             </div>
           )}
 
           {/* Success */}
           {successMessage && (
             <div
-              className="mt-5 rounded-xl border border-emerald-400/25 bg-emerald-400/10 p-4 text-sm text-emerald-300"
+              className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-700"
               role="status"
             >
-              ✓ {successMessage}
+              <div className="flex items-start gap-2">
+                <span>✓</span>
+                <span>{successMessage}</span>
+              </div>
             </div>
           )}
 
           {/* Login Link */}
-          <div className="mt-8 border-t border-slate-700/60 pt-6 text-center">
-            <p className="text-sm text-slate-400">
+          <div className="mt-8 border-t border-blue-100 pt-6 text-center">
+            <p className="text-sm text-slate-500">
               Already have an account?{" "}
               <Link
                 to="/login"
-                className="font-bold text-cyan-300 hover:text-white hover:underline"
+                className="font-bold text-blue-600 transition hover:text-sky-600 hover:underline"
               >
                 Login
               </Link>
@@ -1110,9 +1175,10 @@ function TenantRegister() {
           </div>
         </div>
 
-        <p className="mt-7 text-center text-xs text-slate-500">
-          <span className="text-cyan-400">◆</span> Your information is
-          securely used to manage your tenant account.
+        {/* Footer */}
+        <p className="mt-7 text-center text-xs leading-5 text-slate-400">
+          <span className="mr-1 text-sky-500">◆</span>
+          Your information is securely used to manage your tenant account.
         </p>
       </div>
     </div>

@@ -1,4 +1,3 @@
-
 import React, {
   useCallback,
   useEffect,
@@ -68,7 +67,6 @@ const propertyTypes = [
 
 // --------------------------------------------------
 // INDIAN STATES
-// Matches AddProperties dropdown options.
 // --------------------------------------------------
 
 const indianStates = [
@@ -105,7 +103,6 @@ const indianStates = [
 
 // --------------------------------------------------
 // FOOD TYPE OPTIONS
-// Matches AddProperties dropdown options.
 // --------------------------------------------------
 
 const foodTypeOptions = [
@@ -701,7 +698,7 @@ function AllProperties() {
   // --------------------------------------------------
 
   const inputClass =
-    "w-full rounded-xl border border-cyan-400/10 bg-[#080F1D] px-4 py-3 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/50 focus:shadow-[0_0_18px_rgba(34,211,238,0.06)]";
+    "w-full rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs text-slate-700 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-4 focus:ring-blue-100";
 
   const labelClass =
     "mb-2 block text-[10px] font-bold uppercase tracking-wider text-slate-500";
@@ -720,9 +717,9 @@ function AllProperties() {
     subtitle,
     color,
   }) => (
-    <div className="group relative overflow-hidden rounded-2xl border border-cyan-400/10 bg-[#0C1525]/95 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:shadow-[0_0_25px_rgba(34,211,238,0.07)]">
+    <div className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.045)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_14px_35px_rgba(37,99,235,0.09)]">
       <div
-        className={`absolute -right-8 -top-8 h-28 w-28 rounded-full ${color.glow} opacity-30 blur-3xl`}
+        className={`absolute -right-8 -top-8 h-28 w-28 rounded-full ${color.glow} opacity-40 blur-3xl transition duration-300 group-hover:opacity-60`}
       />
 
       <div className="relative flex items-start justify-between gap-3">
@@ -731,7 +728,7 @@ function AllProperties() {
             {title}
           </p>
 
-          <p className="mt-3 text-3xl font-bold tracking-tight text-white">
+          <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
             {Number(value || 0).toLocaleString("en-IN")}
           </p>
 
@@ -761,19 +758,19 @@ function AllProperties() {
     const isFoodAvailable = property.foodIncluded === true;
 
     return (
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-cyan-400/10 bg-[#0C1525]/95 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/35 hover:shadow-[0_0_30px_rgba(34,211,238,0.07)]">
-        <div className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-transparent opacity-60 transition group-hover:opacity-100" />
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_8px_30px_rgba(37,99,235,0.045)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_40px_rgba(37,99,235,0.09)]">
+        <div className="h-[3px] w-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300 opacity-80" />
 
         {/* Header */}
-        <div className="border-b border-white/[0.06] p-5">
+        <div className="border-b border-blue-50 p-5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/15 to-blue-500/10 text-sm font-bold text-cyan-300">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-sky-100 text-sm font-bold text-blue-700">
                 {getInitials(property.propertyName)}
               </div>
 
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-bold text-white transition group-hover:text-cyan-300">
+                <h3 className="truncate text-sm font-bold text-slate-900 transition group-hover:text-blue-700">
                   {property.propertyName || "Unnamed Property"}
                 </h3>
 
@@ -783,7 +780,7 @@ function AllProperties() {
               </div>
             </div>
 
-            <span className="shrink-0 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.07] px-2.5 py-1 text-[9px] font-bold text-emerald-400">
+            <span className="shrink-0 rounded-lg border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[9px] font-bold text-emerald-700">
               ACTIVE
             </span>
           </div>
@@ -791,10 +788,10 @@ function AllProperties() {
           <div className="mt-5 flex items-center gap-2">
             <MapPin
               size={14}
-              className="shrink-0 text-cyan-400"
+              className="shrink-0 text-blue-500"
             />
 
-            <p className="truncate text-xs text-slate-400">
+            <p className="truncate text-xs text-slate-500">
               {[property.city, property.state]
                 .filter(Boolean)
                 .join(", ") || "Location not specified"}
@@ -804,30 +801,30 @@ function AllProperties() {
 
         {/* Capacity */}
         <div className="grid grid-cols-2 gap-3 p-5">
-          <div className="rounded-xl border border-blue-400/10 bg-blue-400/[0.035] p-3">
+          <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-3">
             <div className="flex items-center gap-2 text-slate-500">
-              <Building2 size={14} className="text-blue-400" />
+              <Building2 size={14} className="text-blue-600" />
 
               <span className="text-[10px] font-medium">
                 Total Rooms
               </span>
             </div>
 
-            <p className="mt-2 text-2xl font-bold text-white">
+            <p className="mt-2 text-2xl font-bold text-slate-900">
               {Number(property.totalRooms || 0).toLocaleString("en-IN")}
             </p>
           </div>
 
-          <div className="rounded-xl border border-cyan-400/10 bg-cyan-400/[0.035] p-3">
+          <div className="rounded-xl border border-sky-100 bg-sky-50/80 p-3">
             <div className="flex items-center gap-2 text-slate-500">
-              <BedDouble size={14} className="text-cyan-400" />
+              <BedDouble size={14} className="text-sky-600" />
 
               <span className="text-[10px] font-medium">
                 Total Beds
               </span>
             </div>
 
-            <p className="mt-2 text-2xl font-bold text-cyan-300">
+            <p className="mt-2 text-2xl font-bold text-sky-700">
               {Number(property.totalBeds || 0).toLocaleString("en-IN")}
             </p>
           </div>
@@ -838,15 +835,15 @@ function AllProperties() {
           <div className="flex items-start gap-3">
             <Layers3
               size={15}
-              className="mt-0.5 shrink-0 text-blue-400"
+              className="mt-0.5 shrink-0 text-blue-500"
             />
 
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Floors
               </p>
 
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-slate-700">
                 {property.totalFloors || 0} Floors
               </p>
             </div>
@@ -855,15 +852,15 @@ function AllProperties() {
           <div className="flex items-start gap-3">
             <MapPinned
               size={15}
-              className="mt-0.5 shrink-0 text-cyan-400"
+              className="mt-0.5 shrink-0 text-sky-600"
             />
 
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Full Address
               </p>
 
-              <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-400">
+              <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-600">
                 {property.address || "Address not provided"}
 
                 {property.landmark && (
@@ -874,7 +871,7 @@ function AllProperties() {
               </p>
 
               {property.pincode && (
-                <p className="mt-1 text-[10px] text-slate-500">
+                <p className="mt-1 text-[10px] text-slate-400">
                   PIN: {property.pincode}
                 </p>
               )}
@@ -884,15 +881,15 @@ function AllProperties() {
           <div className="flex items-start gap-3">
             <UserRound
               size={15}
-              className="mt-0.5 shrink-0 text-blue-400"
+              className="mt-0.5 shrink-0 text-blue-500"
             />
 
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Contact Person
               </p>
 
-              <p className="mt-1 truncate text-xs text-slate-300">
+              <p className="mt-1 truncate text-xs text-slate-700">
                 {property.contactPerson || "Not provided"}
               </p>
             </div>
@@ -901,38 +898,38 @@ function AllProperties() {
           <div className="flex items-start gap-3">
             <Phone
               size={15}
-              className="mt-0.5 shrink-0 text-cyan-400"
+              className="mt-0.5 shrink-0 text-sky-600"
             />
 
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Contact Number
               </p>
 
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-slate-700">
                 {property.contactNumber || "Not provided"}
               </p>
             </div>
           </div>
 
           {/* Food */}
-          <div className="rounded-xl border border-white/[0.06] bg-[#080F1D] p-3">
+          <div className="rounded-xl border border-blue-100 bg-[#F7FBFF] p-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Utensils size={15} className="text-cyan-400" />
+                <Utensils size={15} className="text-blue-600" />
 
-                <span className="text-[11px] font-semibold text-slate-300">
+                <span className="text-[11px] font-semibold text-slate-700">
                   Food Services
                 </span>
               </div>
 
               {isFoodAvailable ? (
-                <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400">
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
                   <CheckCircle2 size={13} />
                   Available
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-[10px] font-semibold text-slate-500">
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-slate-400">
                   <XCircle size={13} />
                   Not Available
                 </span>
@@ -940,7 +937,7 @@ function AllProperties() {
             </div>
 
             {isFoodAvailable && (
-              <p className="mt-2 text-[10px] text-cyan-300">
+              <p className="mt-2 text-[10px] font-medium text-blue-600">
                 {property.foodType || "Food type not specified"}
               </p>
             )}
@@ -953,7 +950,7 @@ function AllProperties() {
                 Amenities
               </p>
 
-              <span className="text-[10px] font-semibold text-cyan-400">
+              <span className="text-[10px] font-semibold text-blue-600">
                 {amenities.length} Available
               </span>
             </div>
@@ -966,7 +963,7 @@ function AllProperties() {
                   return (
                     <span
                       key={amenity}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/10 bg-cyan-400/[0.045] px-2 py-1.5 text-[9px] text-cyan-300"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50/70 px-2 py-1.5 text-[9px] font-medium text-blue-700"
                     >
                       <Icon size={11} />
                       {amenity}
@@ -975,13 +972,13 @@ function AllProperties() {
                 })}
 
                 {amenities.length > 5 && (
-                  <span className="rounded-lg border border-blue-400/15 bg-blue-400/[0.05] px-2 py-1.5 text-[9px] font-semibold text-blue-300">
+                  <span className="rounded-lg border border-sky-100 bg-sky-50 px-2 py-1.5 text-[9px] font-semibold text-sky-700">
                     +{amenities.length - 5} More
                   </span>
                 )}
               </div>
             ) : (
-              <p className="text-[10px] text-slate-600">
+              <p className="text-[10px] text-slate-400">
                 No amenities added.
               </p>
             )}
@@ -989,24 +986,24 @@ function AllProperties() {
         </div>
 
         {/* Date */}
-        <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] bg-[#080F1D]/60 px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-t border-blue-50 bg-[#F8FBFF] px-5 py-4">
           <div className="flex items-center gap-1.5 text-[10px] text-slate-500">
-            <CalendarDays size={13} className="text-cyan-500" />
+            <CalendarDays size={13} className="text-blue-500" />
             Added {formatDate(property.createdAt)}
           </div>
 
-          <span className="flex items-center gap-1 text-[10px] font-semibold text-cyan-400">
+          <span className="flex items-center gap-1 text-[10px] font-semibold text-blue-600">
             <ShieldCheck size={13} />
             Owner Property
           </span>
         </div>
 
         {/* Actions */}
-        <div className="grid grid-cols-2 gap-3 border-t border-white/[0.06] p-4">
+        <div className="grid grid-cols-2 gap-3 border-t border-blue-50 p-4">
           <button
             type="button"
             onClick={() => openEditModal(property)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.06] px-3 py-3 text-xs font-bold text-cyan-300 transition hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:shadow-[0_0_18px_rgba(34,211,238,0.08)]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-3 text-xs font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
           >
             <Pencil size={14} />
             Edit Property
@@ -1015,7 +1012,7 @@ function AllProperties() {
           <button
             type="button"
             onClick={() => openDeleteModal(property)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.05] px-3 py-3 text-xs font-bold text-red-300 transition hover:border-red-400/40 hover:bg-red-400/10"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-100 bg-red-50 px-3 py-3 text-xs font-bold text-red-600 transition hover:border-red-200 hover:bg-red-100"
           >
             <Trash2 size={14} />
             Delete
@@ -1030,27 +1027,27 @@ function AllProperties() {
   // --------------------------------------------------
 
   const LoadingCard = () => (
-    <div className="animate-pulse overflow-hidden rounded-2xl border border-cyan-400/10 bg-[#0C1525]">
-      <div className="h-[2px] bg-cyan-400/20" />
+    <div className="animate-pulse overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+      <div className="h-[3px] bg-blue-100" />
 
       <div className="space-y-5 p-5">
         <div className="flex gap-3">
-          <div className="h-12 w-12 rounded-xl bg-slate-700/40" />
+          <div className="h-12 w-12 rounded-xl bg-blue-100" />
 
           <div className="flex-1 space-y-2">
-            <div className="h-3 w-3/4 rounded bg-slate-700/40" />
-            <div className="h-2 w-1/2 rounded bg-slate-700/30" />
+            <div className="h-3 w-3/4 rounded bg-slate-200" />
+            <div className="h-2 w-1/2 rounded bg-slate-100" />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="h-20 rounded-xl bg-slate-700/20" />
-          <div className="h-20 rounded-xl bg-slate-700/20" />
+          <div className="h-20 rounded-xl bg-blue-50" />
+          <div className="h-20 rounded-xl bg-sky-50" />
         </div>
 
-        <div className="h-3 w-full rounded bg-slate-700/20" />
-        <div className="h-3 w-4/5 rounded bg-slate-700/20" />
-        <div className="h-16 rounded-xl bg-slate-700/20" />
+        <div className="h-3 w-full rounded bg-slate-100" />
+        <div className="h-3 w-4/5 rounded bg-slate-100" />
+        <div className="h-16 rounded-xl bg-blue-50" />
       </div>
     </div>
   );
@@ -1060,22 +1057,23 @@ function AllProperties() {
   // --------------------------------------------------
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className="relative min-h-screen overflow-hidden bg-[#F4FAFF] text-slate-800">
       {/* Background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-cyan-500/[0.04] blur-[120px]" />
-        <div className="absolute -left-40 top-1/2 h-96 w-96 rounded-full bg-blue-600/[0.05] blur-[120px]" />
+        <div className="absolute -right-40 top-10 h-96 w-96 rounded-full bg-sky-200/40 blur-[120px]" />
+        <div className="absolute -left-40 top-1/2 h-96 w-96 rounded-full bg-blue-200/30 blur-[120px]" />
+        <div className="absolute right-1/3 top-1/3 h-72 w-72 rounded-full bg-cyan-100/50 blur-[110px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1600px]">
+      <div className="relative mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
 
         {/* Success Toast */}
         {successMessage && (
           <div
             role="status"
-            className="fixed right-5 top-5 z-[100] flex items-center gap-3 rounded-xl border border-emerald-400/30 bg-[#0C1D20] px-5 py-4 text-xs font-semibold text-emerald-300 shadow-[0_0_30px_rgba(52,211,153,0.12)]"
+            className="fixed right-5 top-5 z-[100] flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-5 py-4 text-xs font-semibold text-emerald-700 shadow-[0_12px_35px_rgba(16,185,129,0.12)]"
           >
-            <CheckCircle2 size={18} />
+            <CheckCircle2 size={18} className="text-emerald-500" />
             {successMessage}
           </div>
         )}
@@ -1085,23 +1083,23 @@ function AllProperties() {
           <div>
             <Link
               to="/owner/dashboard"
-              className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-cyan-300"
+              className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition hover:text-blue-700"
             >
               <ArrowUpDown size={14} className="rotate-90" />
               Back to Dashboard
             </Link>
 
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+              <span className="h-2 w-2 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(37,99,235,0.35)]" />
 
-              <span className="text-[10px] font-bold tracking-[2px] text-cyan-400">
+              <span className="text-[10px] font-bold tracking-[2px] text-blue-600">
                 PROPERTY MANAGEMENT SYSTEM
               </span>
             </div>
 
-            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               All{" "}
-              <span className="bg-gradient-to-r from-cyan-300 to-blue-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 bg-clip-text text-transparent">
                 Properties
               </span>
             </h1>
@@ -1116,7 +1114,7 @@ function AllProperties() {
               type="button"
               onClick={() => fetchProperties(true)}
               disabled={refreshing || loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-4 py-3 text-xs font-semibold text-cyan-300 transition hover:border-cyan-400/40 hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-3 text-xs font-semibold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <RefreshCw
                 size={15}
@@ -1127,7 +1125,7 @@ function AllProperties() {
 
             <Link
               to="/owner/properties/add"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-xs font-bold text-[#06101D] shadow-lg shadow-cyan-500/10 transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/15 transition hover:-translate-y-0.5 hover:shadow-blue-500/25"
             >
               <Plus size={17} />
               Add Property
@@ -1143,10 +1141,10 @@ function AllProperties() {
             value={statistics.totalProperties}
             subtitle="Registered properties"
             color={{
-              text: "text-cyan-300",
-              border: "border-cyan-400/20",
-              background: "bg-cyan-400/10",
-              glow: "bg-cyan-400",
+              text: "text-blue-600",
+              border: "border-blue-100",
+              background: "bg-blue-50",
+              glow: "bg-blue-200",
             }}
           />
 
@@ -1156,10 +1154,10 @@ function AllProperties() {
             value={statistics.totalRooms}
             subtitle="Across all properties"
             color={{
-              text: "text-blue-300",
-              border: "border-blue-400/20",
-              background: "bg-blue-400/10",
-              glow: "bg-blue-400",
+              text: "text-sky-600",
+              border: "border-sky-100",
+              background: "bg-sky-50",
+              glow: "bg-sky-200",
             }}
           />
 
@@ -1169,10 +1167,10 @@ function AllProperties() {
             value={statistics.totalBeds}
             subtitle="Total accommodation capacity"
             color={{
-              text: "text-indigo-300",
-              border: "border-indigo-400/20",
-              background: "bg-indigo-400/10",
-              glow: "bg-indigo-400",
+              text: "text-violet-600",
+              border: "border-violet-100",
+              background: "bg-violet-50",
+              glow: "bg-violet-200",
             }}
           />
 
@@ -1182,21 +1180,21 @@ function AllProperties() {
             value={statistics.foodAvailable}
             subtitle="Properties providing meals"
             color={{
-              text: "text-emerald-300",
-              border: "border-emerald-400/20",
-              background: "bg-emerald-400/10",
-              glow: "bg-emerald-400",
+              text: "text-emerald-600",
+              border: "border-emerald-100",
+              background: "bg-emerald-50",
+              glow: "bg-emerald-200",
             }}
           />
         </div>
 
         {/* Search and Filters */}
-        <section className="mb-7 rounded-2xl border border-cyan-400/15 bg-[#0C1525]/95 p-4 shadow-[0_0_30px_rgba(34,211,238,0.025)] sm:p-5">
+        <section className="mb-7 rounded-2xl border border-blue-100 bg-white p-4 shadow-[0_8px_30px_rgba(37,99,235,0.045)] sm:p-5">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
             <div className="relative min-w-0 flex-1">
               <Search
                 size={17}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
               />
 
               <input
@@ -1204,7 +1202,7 @@ function AllProperties() {
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search property name, city, address, contact..."
-                className="w-full rounded-xl border border-cyan-400/10 bg-[#080F1D] py-3.5 pl-11 pr-11 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/50"
+                className="w-full rounded-xl border border-blue-100 bg-[#F8FBFF] py-3.5 pl-11 pr-11 text-xs text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
               />
 
               {searchTerm && (
@@ -1212,7 +1210,7 @@ function AllProperties() {
                   type="button"
                   onClick={() => setSearchTerm("")}
                   aria-label="Clear search"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-cyan-300"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-600"
                 >
                   <X size={15} />
                 </button>
@@ -1224,8 +1222,8 @@ function AllProperties() {
               onClick={() => setShowFilters((previous) => !previous)}
               className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-xs font-semibold transition ${
                 showFilters
-                  ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-300"
-                  : "border-white/10 bg-[#080F1D] text-slate-400 hover:border-cyan-400/30"
+                  ? "border-blue-200 bg-blue-50 text-blue-700"
+                  : "border-blue-100 bg-white text-slate-600 hover:border-blue-200 hover:bg-blue-50"
               }`}
             >
               <SlidersHorizontal size={15} />
@@ -1240,13 +1238,13 @@ function AllProperties() {
             <div className="relative min-w-0 xl:w-52">
               <ArrowUpDown
                 size={14}
-                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-blue-500"
               />
 
               <select
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value)}
-                className="w-full appearance-none rounded-xl border border-cyan-400/10 bg-[#080F1D] py-3.5 pl-10 pr-9 text-xs text-slate-300 outline-none focus:border-cyan-400/50"
+                className="w-full appearance-none rounded-xl border border-blue-100 bg-[#F8FBFF] py-3.5 pl-10 pr-9 text-xs text-slate-700 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
               >
                 <option value="newest">Newest First</option>
                 <option value="oldest">Oldest First</option>
@@ -1257,14 +1255,14 @@ function AllProperties() {
 
               <ChevronDown
                 size={14}
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
               />
             </div>
           </div>
 
           {/* Expanded Filters */}
           {showFilters && (
-            <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/[0.06] pt-5 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-4 border-t border-blue-100 pt-5 sm:grid-cols-2">
               <div>
                 <label className={labelClass}>
                   Property Type
@@ -1273,7 +1271,7 @@ function AllProperties() {
                 <div className="relative">
                   <Filter
                     size={14}
-                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-blue-500"
                   />
 
                   <select
@@ -1281,7 +1279,7 @@ function AllProperties() {
                     onChange={(event) =>
                       setSelectedType(event.target.value)
                     }
-                    className="w-full appearance-none rounded-xl border border-cyan-400/10 bg-[#080F1D] py-3 pl-10 pr-9 text-xs text-slate-300 outline-none focus:border-cyan-400/50"
+                    className="w-full appearance-none rounded-xl border border-blue-100 bg-[#F8FBFF] py-3 pl-10 pr-9 text-xs text-slate-700 outline-none transition focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-50"
                   >
                     {propertyTypes.map((type) => (
                       <option key={type} value={type}>
@@ -1292,7 +1290,7 @@ function AllProperties() {
 
                   <ChevronDown
                     size={14}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
                   />
                 </div>
               </div>
@@ -1301,7 +1299,7 @@ function AllProperties() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex items-center gap-2 rounded-xl border border-red-400/15 bg-red-400/[0.04] px-4 py-3 text-xs font-semibold text-red-300 transition hover:bg-red-400/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs font-semibold text-red-600 transition hover:border-red-200 hover:bg-red-100"
                 >
                   <X size={14} />
                   Clear Filters
@@ -1311,14 +1309,14 @@ function AllProperties() {
           )}
 
           {/* Result Count */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-blue-50 pt-4">
             <p className="text-[11px] text-slate-500">
               Showing{" "}
-              <span className="font-bold text-cyan-300">
+              <span className="font-bold text-blue-600">
                 {filteredProperties.length}
               </span>{" "}
               of{" "}
-              <span className="font-bold text-white">
+              <span className="font-bold text-slate-800">
                 {properties.length}
               </span>{" "}
               properties
@@ -1328,7 +1326,7 @@ function AllProperties() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-[10px] font-semibold text-cyan-400 hover:text-cyan-300"
+                className="text-[10px] font-semibold text-blue-600 transition hover:text-blue-800"
               >
                 Reset search and filters
               </button>
@@ -1338,20 +1336,20 @@ function AllProperties() {
 
         {/* Error */}
         {error && !loading && (
-          <div className="mb-7 rounded-2xl border border-red-400/20 bg-red-400/[0.05] p-5">
+          <div className="mb-7 rounded-2xl border border-red-100 bg-red-50 p-5">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
                 <AlertCircle
                   size={20}
-                  className="mt-0.5 shrink-0 text-red-400"
+                  className="mt-0.5 shrink-0 text-red-500"
                 />
 
                 <div>
-                  <p className="text-sm font-bold text-red-300">
+                  <p className="text-sm font-bold text-red-700">
                     Unable to Load Properties
                   </p>
 
-                  <p className="mt-1 text-xs text-red-300/70">
+                  <p className="mt-1 text-xs text-red-600/80">
                     {error}
                   </p>
                 </div>
@@ -1361,7 +1359,7 @@ function AllProperties() {
                 type="button"
                 onClick={() => fetchProperties(true)}
                 disabled={refreshing}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/20 px-4 py-2.5 text-xs font-semibold text-red-300 hover:bg-red-400/10 disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 disabled:opacity-50"
               >
                 <RefreshCw
                   size={14}
@@ -1391,15 +1389,15 @@ function AllProperties() {
                 <div className="flex items-center gap-2">
                   <LayoutGrid
                     size={17}
-                    className="text-cyan-400"
+                    className="text-blue-600"
                   />
 
-                  <h2 className="text-sm font-bold text-white">
+                  <h2 className="text-sm font-bold text-slate-900">
                     Your Properties
                   </h2>
                 </div>
 
-                <span className="rounded-lg border border-cyan-400/15 bg-cyan-400/[0.05] px-3 py-1.5 text-[10px] font-bold text-cyan-300">
+                <span className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-[10px] font-bold text-blue-700">
                   {filteredProperties.length} RECORDS
                 </span>
               </div>
@@ -1419,12 +1417,12 @@ function AllProperties() {
         {!loading &&
           !error &&
           properties.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-cyan-400/20 bg-[#0C1525]/70 px-5 py-16 text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.06] text-cyan-300">
+            <div className="rounded-2xl border border-dashed border-blue-200 bg-white px-5 py-16 text-center shadow-sm">
+              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-sky-100 text-blue-600">
                 <Building2 size={35} />
               </div>
 
-              <h2 className="mt-6 text-xl font-bold text-white">
+              <h2 className="mt-6 text-xl font-bold text-slate-900">
                 No Properties Registered Yet
               </h2>
 
@@ -1435,7 +1433,7 @@ function AllProperties() {
 
               <Link
                 to="/owner/properties/add"
-                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3.5 text-xs font-bold text-[#06101D] transition hover:brightness-110"
+                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-blue-500/15 transition hover:-translate-y-0.5 hover:shadow-blue-500/25"
               >
                 <Plus size={16} />
                 Register Your First Property
@@ -1448,12 +1446,12 @@ function AllProperties() {
           !error &&
           properties.length > 0 &&
           filteredProperties.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-cyan-400/20 bg-[#0C1525]/70 px-5 py-16 text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/[0.06] text-blue-300">
+            <div className="rounded-2xl border border-dashed border-blue-200 bg-white px-5 py-16 text-center shadow-sm">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-100 bg-sky-50 text-sky-600">
                 <Search size={28} />
               </div>
 
-              <h2 className="mt-5 text-lg font-bold text-white">
+              <h2 className="mt-5 text-lg font-bold text-slate-900">
                 No Matching Properties Found
               </h2>
 
@@ -1464,7 +1462,7 @@ function AllProperties() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-5 py-3 text-xs font-semibold text-cyan-300 hover:bg-cyan-400/10"
+                className="mt-6 rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
               >
                 Clear Search & Filters
               </button>
@@ -1472,13 +1470,13 @@ function AllProperties() {
           )}
 
         {/* Footer */}
-        <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-white/[0.07] py-6 text-[10px] text-slate-600 sm:flex-row">
+        <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-blue-100 py-6 text-[10px] text-slate-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} PGManager. All rights reserved.
           </p>
 
           <p className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
             Property Management System
           </p>
         </footer>
@@ -1490,26 +1488,26 @@ function AllProperties() {
 
       {editingProperty && (
         <div
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-slate-900/40 p-3 backdrop-blur-sm sm:p-6"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeEditModal();
             }
           }}
         >
-          <div className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0C1525] shadow-[0_0_60px_rgba(34,211,238,0.10)]">
+          <div className="my-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_25px_80px_rgba(15,45,90,0.18)]">
 
             {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-cyan-400/10 bg-[#0A1423] px-5 py-5 sm:px-7">
+            <div className="flex items-center justify-between gap-4 border-b border-blue-100 bg-gradient-to-r from-white via-blue-50/70 to-sky-50/70 px-5 py-5 sm:px-7">
               <div>
-                <div className="flex items-center gap-2 text-[10px] font-bold tracking-[2px] text-cyan-400">
+                <div className="flex items-center gap-2 text-[10px] font-bold tracking-[2px] text-blue-600">
                   <Pencil size={13} />
                   PROPERTY CONFIGURATION
                 </div>
 
-                <h2 className="mt-2 text-lg font-bold text-white sm:text-xl">
+                <h2 className="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
                   Edit{" "}
-                  <span className="text-cyan-300">
+                  <span className="text-blue-600">
                     Property Details
                   </span>
                 </h2>
@@ -1525,7 +1523,7 @@ function AllProperties() {
                 onClick={closeEditModal}
                 disabled={saving}
                 aria-label="Close edit modal"
-                className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-slate-400 transition hover:border-red-400/30 hover:text-red-300 disabled:opacity-50"
+                className="rounded-xl border border-blue-100 bg-white p-2.5 text-slate-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
               >
                 <X size={18} />
               </button>
@@ -1536,7 +1534,7 @@ function AllProperties() {
 
                 {/* Edit Error */}
                 {editError && (
-                  <div className="flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.06] p-4 text-xs text-red-300">
+                  <div className="flex items-start gap-2 rounded-xl border border-red-100 bg-red-50 p-4 text-xs text-red-700">
                     <AlertCircle
                       size={16}
                       className="mt-0.5 shrink-0"
@@ -1550,10 +1548,10 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <Building2
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Basic Information
                     </h3>
                   </div>
@@ -1618,10 +1616,10 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <MapPin
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Location Details
                     </h3>
                   </div>
@@ -1702,7 +1700,7 @@ function AllProperties() {
 
                         <ChevronDown
                           size={15}
-                          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-cyan-400"
+                          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-blue-500"
                         />
                       </div>
                     </div>
@@ -1730,10 +1728,10 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <BedDouble
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Property Capacity
                     </h3>
                   </div>
@@ -1791,10 +1789,10 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <Phone
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Contact Information
                     </h3>
                   </div>
@@ -1838,15 +1836,15 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <Utensils
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Food Services
                     </h3>
                   </div>
 
-                  <div className="rounded-xl border border-cyan-400/10 bg-[#080F1D] p-4">
+                  <div className="rounded-xl border border-blue-100 bg-[#F8FBFF] p-4">
                     <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       Is food available?
                     </p>
@@ -1856,8 +1854,8 @@ function AllProperties() {
                       <label
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-3 text-xs font-semibold transition ${
                           editForm.foodIncluded
-                            ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-300"
-                            : "border-white/10 text-slate-400 hover:border-cyan-400/30"
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            : "border-blue-100 bg-white text-slate-500 hover:border-blue-200"
                         }`}
                       >
                         <input
@@ -1867,7 +1865,7 @@ function AllProperties() {
                           onChange={() =>
                             handleFoodAvailabilityChange(true)
                           }
-                          className="accent-emerald-400"
+                          className="accent-emerald-500"
                         />
 
                         Yes
@@ -1876,8 +1874,8 @@ function AllProperties() {
                       <label
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-5 py-3 text-xs font-semibold transition ${
                           !editForm.foodIncluded
-                            ? "border-red-400/40 bg-red-400/10 text-red-300"
-                            : "border-white/10 text-slate-400 hover:border-cyan-400/30"
+                            ? "border-red-200 bg-red-50 text-red-600"
+                            : "border-blue-100 bg-white text-slate-500 hover:border-blue-200"
                         }`}
                       >
                         <input
@@ -1887,7 +1885,7 @@ function AllProperties() {
                           onChange={() =>
                             handleFoodAvailabilityChange(false)
                           }
-                          className="accent-red-400"
+                          className="accent-red-500"
                         />
 
                         No
@@ -1925,7 +1923,7 @@ function AllProperties() {
 
                           <ChevronDown
                             size={15}
-                            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-cyan-400"
+                            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-blue-500"
                           />
                         </div>
                       </div>
@@ -1938,10 +1936,10 @@ function AllProperties() {
                   <div className="mb-4 flex items-center gap-2">
                     <Sparkles
                       size={16}
-                      className="text-cyan-400"
+                      className="text-blue-600"
                     />
 
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-blue-700">
                       Amenities
                     </h3>
                   </div>
@@ -1961,8 +1959,8 @@ function AllProperties() {
                           onClick={() => toggleAmenity(amenity)}
                           className={`flex items-center gap-2 rounded-xl border px-3 py-3 text-left text-[10px] font-semibold transition ${
                             selected
-                              ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.05)]"
-                              : "border-white/[0.07] bg-[#080F1D] text-slate-500 hover:border-cyan-400/20 hover:text-slate-300"
+                              ? "border-blue-200 bg-blue-50 text-blue-700"
+                              : "border-slate-100 bg-white text-slate-500 hover:border-blue-200 hover:bg-blue-50/50"
                           }`}
                         >
                           <Icon size={14} />
@@ -1972,7 +1970,7 @@ function AllProperties() {
                           {selected && (
                             <CheckCircle2
                               size={13}
-                              className="ml-auto shrink-0 text-cyan-300"
+                              className="ml-auto shrink-0 text-blue-600"
                             />
                           )}
                         </button>
@@ -1983,12 +1981,12 @@ function AllProperties() {
               </div>
 
               {/* Modal Footer */}
-              <div className="flex flex-col-reverse gap-3 border-t border-white/[0.07] bg-[#0A1423] p-5 sm:flex-row sm:justify-end sm:px-7">
+              <div className="flex flex-col-reverse gap-3 border-t border-blue-100 bg-[#F8FBFF] p-5 sm:flex-row sm:justify-end sm:px-7">
                 <button
                   type="button"
                   onClick={closeEditModal}
                   disabled={saving}
-                  className="rounded-xl border border-white/10 px-6 py-3 text-xs font-semibold text-slate-400 transition hover:bg-white/[0.04] disabled:opacity-50"
+                  className="rounded-xl border border-blue-100 bg-white px-6 py-3 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1996,7 +1994,7 @@ function AllProperties() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 text-xs font-bold text-[#06101D] shadow-lg shadow-cyan-500/10 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-7 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/15 transition hover:-translate-y-0.5 hover:shadow-blue-500/25 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? (
                     <>
@@ -2025,40 +2023,40 @@ function AllProperties() {
 
       {deletingProperty && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeDeleteModal();
             }
           }}
         >
-          <div className="w-full max-w-md overflow-hidden rounded-2xl border border-red-400/20 bg-[#0C1525] shadow-[0_0_50px_rgba(248,113,113,0.10)]">
-            <div className="h-[2px] bg-gradient-to-r from-red-500 via-orange-400 to-transparent" />
+          <div className="w-full max-w-md overflow-hidden rounded-2xl border border-red-100 bg-white shadow-[0_25px_70px_rgba(15,45,90,0.18)]">
+            <div className="h-[3px] bg-gradient-to-r from-red-500 via-orange-400 to-rose-300" />
 
             <div className="p-6 sm:p-7">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-400/20 bg-red-400/[0.08] text-red-300">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-red-100 bg-red-50 text-red-500">
                 <AlertTriangle size={29} />
               </div>
 
-              <h2 className="mt-5 text-center text-lg font-bold text-white">
+              <h2 className="mt-5 text-center text-lg font-bold text-slate-900">
                 Delete Property?
               </h2>
 
-              <p className="mt-3 text-center text-xs leading-6 text-slate-400">
+              <p className="mt-3 text-center text-xs leading-6 text-slate-500">
                 Are you sure you want to delete{" "}
-                <span className="font-bold text-red-300">
+                <span className="font-bold text-red-600">
                   {deletingProperty.propertyName}
                 </span>
                 ? This property will no longer appear in your active
                 property list.
               </p>
 
-              <p className="mt-3 rounded-xl border border-amber-400/15 bg-amber-400/[0.04] p-3 text-center text-[10px] leading-5 text-amber-300/80">
+              <p className="mt-3 rounded-xl border border-amber-100 bg-amber-50 p-3 text-center text-[10px] leading-5 text-amber-700">
                 This action permanently deletes the property from the database. This action cannot be undone.
               </p>
 
               {deleteError && (
-                <div className="mt-4 rounded-xl border border-red-400/20 bg-red-400/[0.06] p-3 text-xs text-red-300">
+                <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-xs text-red-600">
                   {deleteError}
                 </div>
               )}
@@ -2068,7 +2066,7 @@ function AllProperties() {
                   type="button"
                   onClick={closeDeleteModal}
                   disabled={deleting}
-                  className="rounded-xl border border-white/10 px-4 py-3 text-xs font-semibold text-slate-400 transition hover:bg-white/[0.04] disabled:opacity-50"
+                  className="rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs font-semibold text-slate-600 transition hover:bg-blue-50 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -2077,7 +2075,7 @@ function AllProperties() {
                   type="button"
                   onClick={handleDeleteProperty}
                   disabled={deleting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-3 text-xs font-bold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-3 text-xs font-bold text-white transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {deleting ? (
                     <>

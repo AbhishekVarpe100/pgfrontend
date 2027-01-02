@@ -89,7 +89,6 @@ const getSavedVerificationCode = (ownerId) => {
 
 // ============================================
 // SIDEBAR NAVIGATION
-// Add future routes here.
 // ============================================
 
 const navigation = [
@@ -310,20 +309,20 @@ const activities = [
 
 const colorStyles = {
   cyan: {
-    icon: "bg-cyan-400/10 text-cyan-400",
-    glow: "group-hover:border-cyan-400/40",
+    icon: "bg-sky-50 text-sky-600",
+    glow: "group-hover:border-sky-200",
   },
   purple: {
-    icon: "bg-purple-400/10 text-purple-400",
-    glow: "group-hover:border-purple-400/40",
+    icon: "bg-violet-50 text-violet-600",
+    glow: "group-hover:border-violet-200",
   },
   green: {
-    icon: "bg-emerald-400/10 text-emerald-400",
-    glow: "group-hover:border-emerald-400/40",
+    icon: "bg-emerald-50 text-emerald-600",
+    glow: "group-hover:border-emerald-200",
   },
   orange: {
-    icon: "bg-orange-400/10 text-orange-400",
-    glow: "group-hover:border-orange-400/40",
+    icon: "bg-orange-50 text-orange-600",
+    glow: "group-hover:border-orange-200",
   },
 };
 
@@ -344,13 +343,10 @@ function OwnerDashboard() {
   const currentPath =
     location.pathname.replace(/\/+$/, "") || "/owner/dashboard";
 
-  // Dashboard is the ONLY page that renders dashboard content.
   const isDashboardPage =
     currentPath === "/owner/dashboard" ||
     currentPath === "/owner";
 
-  // Page title configuration.
-  // Add future page titles here.
   const pageTitles = {
     "/owner": "Dashboard",
     "/owner/dashboard": "Dashboard",
@@ -378,7 +374,6 @@ function OwnerDashboard() {
   const currentPageTitle =
     pageTitles[currentPath] || "Owner Management";
 
-  // Find the current navigation section.
   const currentSection = navigation.find((section) =>
     section.items.some((item) => item.path === currentPath)
   );
@@ -733,16 +728,26 @@ function OwnerDashboard() {
   // ============================================
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-white">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#F4FAFF] text-slate-800">
 
       {/* ========================================
           BACKGROUND EFFECTS
       ======================================== */}
 
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-cyan-500/5 blur-[120px]" />
 
-        <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-purple-500/5 blur-[120px]" />
+        <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-sky-200/30 blur-[120px]" />
+
+        <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-blue-200/30 blur-[120px]" />
+
+        <div
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#2563EB 1px, transparent 1px), linear-gradient(90deg, #2563EB 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+          }}
+        />
       </div>
 
       {/* ========================================
@@ -751,7 +756,7 @@ function OwnerDashboard() {
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -761,7 +766,7 @@ function OwnerDashboard() {
       ======================================== */}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[270px] flex-col border-r border-white/[0.07] bg-[#0B1120] transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[270px] flex-col border-r border-blue-100 bg-white shadow-[8px_0_35px_rgba(37,99,235,0.035)] transition-transform duration-300 lg:translate-x-0 ${
           sidebarOpen
             ? "translate-x-0"
             : "-translate-x-full"
@@ -770,23 +775,23 @@ function OwnerDashboard() {
 
         {/* Logo */}
 
-        <div className="flex h-[82px] items-center justify-between border-b border-white/[0.07] px-6">
+        <div className="flex h-[82px] items-center justify-between border-b border-blue-100 px-6">
 
           <Link
             to="/owner/dashboard"
             className="flex items-center gap-3"
             onClick={() => setSidebarOpen(false)}
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 shadow-lg shadow-cyan-500/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 shadow-lg shadow-blue-500/20">
               <Building2 size={23} className="text-white" />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold tracking-wide">
-                PG<span className="text-cyan-400">Manager</span>
+              <h1 className="text-xl font-bold tracking-wide text-slate-900">
+                PG<span className="text-blue-600">Manager</span>
               </h1>
 
-              <p className="text-[10px] tracking-[3px] text-slate-500">
+              <p className="text-[10px] tracking-[3px] text-slate-400">
                 OWNER CONSOLE
               </p>
             </div>
@@ -794,7 +799,7 @@ function OwnerDashboard() {
 
           <button
             onClick={() => setSidebarOpen(false)}
-            className="text-slate-400 hover:text-white lg:hidden"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-blue-50 hover:text-blue-600 lg:hidden"
           >
             <X size={21} />
           </button>
@@ -807,7 +812,7 @@ function OwnerDashboard() {
           {navigation.map((section) => (
             <div key={section.title} className="mb-7">
 
-              <p className="mb-3 px-3 text-[10px] font-bold tracking-[2px] text-slate-600">
+              <p className="mb-3 px-3 text-[10px] font-bold tracking-[2px] text-slate-400">
                 {section.title}
               </p>
 
@@ -826,18 +831,18 @@ function OwnerDashboard() {
                       key={item.name}
                       to={item.path}
                       onClick={() => setSidebarOpen(false)}
-                      className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-all ${
+                      className={`group flex items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-all ${
                         active
-                          ? "border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.05)]"
-                          : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
+                          ? "border-blue-100 bg-blue-50 text-blue-700 shadow-sm"
+                          : "border-transparent text-slate-500 hover:border-blue-50 hover:bg-blue-50/70 hover:text-blue-700"
                       }`}
                     >
                       <Icon
                         size={18}
                         className={
                           active
-                            ? "text-cyan-400"
-                            : "text-slate-500 group-hover:text-cyan-400"
+                            ? "text-blue-600"
+                            : "text-slate-400 group-hover:text-blue-600"
                         }
                       />
 
@@ -846,7 +851,7 @@ function OwnerDashboard() {
                       </span>
 
                       {active && (
-                        <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+                        <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-600" />
                       )}
                     </Link>
                   );
@@ -860,23 +865,23 @@ function OwnerDashboard() {
 
         {/* Sidebar Owner Profile */}
 
-        <div className="border-t border-white/[0.07] p-4">
+        <div className="border-t border-blue-100 p-4">
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-400/10 font-bold text-cyan-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-blue-50 font-bold text-blue-700">
               {profileLoading ? "..." : ownerInitials || "O"}
             </div>
 
             <div className="min-w-0 flex-1">
 
-              <p className="truncate text-sm font-semibold text-white">
+              <p className="truncate text-sm font-semibold text-slate-800">
                 {profileLoading
                   ? "Loading profile..."
                   : ownerName}
               </p>
 
-              <p className="truncate text-xs text-slate-500">
+              <p className="truncate text-xs text-slate-400">
                 {owner?.mobile || "Owner Account"}
               </p>
 
@@ -885,7 +890,7 @@ function OwnerDashboard() {
             <button
               onClick={handleLogout}
               title="Logout"
-              className="text-slate-500 transition hover:text-red-400"
+              className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-500"
             >
               <LogOut size={17} />
             </button>
@@ -905,24 +910,24 @@ function OwnerDashboard() {
             TOPBAR
         ====================================== */}
 
-        <header className="sticky top-0 z-30 flex h-[82px] items-center justify-between border-b border-white/[0.07] bg-[#070B14]/90 px-4 backdrop-blur-xl sm:px-7 lg:px-9">
+        <header className="sticky top-0 z-30 flex h-[82px] items-center justify-between border-b border-blue-100 bg-white/90 px-4 backdrop-blur-xl sm:px-7 lg:px-9">
 
           <div className="flex items-center gap-3">
 
             <button
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg border border-white/10 p-2 text-slate-300 lg:hidden"
+              className="rounded-lg border border-blue-100 bg-white p-2 text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 lg:hidden"
             >
               <Menu size={20} />
             </button>
 
             <div>
 
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 OWNER CONSOLE / {currentSectionTitle}
               </p>
 
-              <h2 className="text-lg font-bold tracking-wide sm:text-xl">
+              <h2 className="text-lg font-bold tracking-wide text-slate-900 sm:text-xl">
                 {currentPageTitle}
               </h2>
 
@@ -933,17 +938,17 @@ function OwnerDashboard() {
 
             {/* Search */}
 
-            <div className="hidden items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 md:flex">
+            <div className="hidden items-center gap-2 rounded-xl border border-blue-100 bg-[#F8FBFF] px-3 py-2 transition focus-within:border-blue-300 md:flex">
 
-              <Search size={16} className="text-slate-500" />
+              <Search size={16} className="text-slate-400" />
 
               <input
                 type="text"
                 placeholder="Search anything..."
-                className="w-36 bg-transparent text-xs text-white outline-none placeholder:text-slate-600"
+                className="w-36 bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400"
               />
 
-              <span className="rounded border border-white/10 px-1.5 py-0.5 text-[9px] text-slate-500">
+              <span className="rounded border border-blue-100 bg-white px-1.5 py-0.5 text-[9px] text-slate-400">
                 /
               </span>
 
@@ -957,32 +962,32 @@ function OwnerDashboard() {
                 onClick={() =>
                   setProfileMenuOpen(!profileMenuOpen)
                 }
-                className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1.5 pr-2 transition hover:border-cyan-400/30"
+                className="flex items-center gap-2 rounded-xl border border-blue-100 bg-white p-1.5 pr-2 transition hover:border-blue-300 hover:bg-blue-50"
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-xs font-bold">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-sky-400 text-xs font-bold text-white">
                   {profileLoading ? "..." : ownerInitials || "O"}
                 </div>
 
                 <ChevronDown
                   size={15}
-                  className={`text-slate-500 transition-transform ${
+                  className={`text-slate-400 transition-transform ${
                     profileMenuOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-white/10 bg-[#111A2B] shadow-2xl shadow-black/40">
+                <div className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-xl border border-blue-100 bg-white shadow-[0_15px_45px_rgba(30,64,175,0.13)]">
 
-                  <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+                  <div className="flex items-center justify-between border-b border-blue-50 px-4 py-3">
 
-                    <p className="text-xs font-semibold tracking-wide text-slate-300">
+                    <p className="text-xs font-semibold tracking-wide text-slate-500">
                       OWNER ACCOUNT
                     </p>
 
                     <button
                       onClick={() => setProfileMenuOpen(false)}
-                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-400/10 hover:text-red-400"
+                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-red-50 hover:text-red-500"
                       title="Close"
                     >
                       <X size={17} />
@@ -990,19 +995,19 @@ function OwnerDashboard() {
 
                   </div>
 
-                  <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4">
+                  <div className="flex items-center gap-3 border-b border-blue-50 px-4 py-4">
 
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-sm font-bold">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-sm font-bold text-white">
                       {ownerInitials || "O"}
                     </div>
 
                     <div className="min-w-0">
 
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-semibold text-slate-800">
                         {ownerName}
                       </p>
 
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="truncate text-xs text-slate-400">
                         {owner?.mobile || "Mobile number unavailable"}
                       </p>
 
@@ -1014,7 +1019,7 @@ function OwnerDashboard() {
                     <Link
                       to="/owner/profile"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-cyan-300"
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
                     >
                       <UserRound size={17} />
                       My Profile
@@ -1023,7 +1028,7 @@ function OwnerDashboard() {
                     <Link
                       to="/owner/settings"
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-300 transition hover:bg-cyan-400/10 hover:text-cyan-300"
+                      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
                     >
                       <Settings size={17} />
                       Settings
@@ -1031,7 +1036,7 @@ function OwnerDashboard() {
 
                     <button
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-red-400 transition hover:bg-red-400/10"
+                      className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-sm text-red-500 transition hover:bg-red-50"
                     >
                       <LogOut size={17} />
                       Logout
@@ -1039,11 +1044,11 @@ function OwnerDashboard() {
 
                   </div>
 
-                  <div className="border-t border-white/10 p-2">
+                  <div className="border-t border-blue-50 p-2">
 
                     <button
                       onClick={() => setProfileMenuOpen(false)}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-semibold text-slate-400 transition hover:bg-white/5 hover:text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-semibold text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
                     >
                       <X size={14} />
                       Close Menu
@@ -1058,16 +1063,11 @@ function OwnerDashboard() {
 
         {/* ======================================
             PAGE CONTENT
-            IMPORTANT NAVIGATION FIX
         ====================================== */}
 
         <div className="mx-auto max-w-[1600px] px-4 py-7 sm:px-7 lg:px-9">
 
           {isDashboardPage ? (
-
-            // ==================================
-            // DASHBOARD HOME
-            // ==================================
 
             <>
 
@@ -1079,19 +1079,19 @@ function OwnerDashboard() {
 
                   <div className="mb-2 flex items-center gap-2">
 
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
-                    <span className="text-[10px] font-bold tracking-[2px] text-emerald-400">
+                    <span className="text-[10px] font-bold tracking-[2px] text-emerald-600">
                       SYSTEM OPERATIONAL
                     </span>
 
                   </div>
 
-                  <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
 
                     Welcome back,{" "}
 
-                    <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-blue-600 to-sky-500 bg-clip-text text-transparent">
                       {profileLoading
                         ? "Owner"
                         : ownerName.split(" ")[0]}
@@ -1104,7 +1104,7 @@ function OwnerDashboard() {
                   </p>
 
                   {profileError && (
-                    <p className="mt-2 text-xs text-red-400">
+                    <p className="mt-2 text-xs text-red-500">
                       {profileError}
                     </p>
                   )}
@@ -1113,9 +1113,9 @@ function OwnerDashboard() {
 
                 <div className="flex flex-wrap items-center gap-3">
 
-                  <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-slate-400">
+                  <div className="flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs text-slate-500 shadow-sm">
 
-                    <CalendarDays size={16} className="text-cyan-400" />
+                    <CalendarDays size={16} className="text-blue-600" />
 
                     {new Date().toLocaleDateString("en-IN", {
                       day: "2-digit",
@@ -1127,7 +1127,7 @@ function OwnerDashboard() {
 
                   <Link
                     to="/owner/properties/add"
-                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-cyan-500/10 transition hover:brightness-110"
+                    className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-4 py-3 text-xs font-bold text-white shadow-lg shadow-blue-500/15 transition hover:-translate-y-0.5 hover:shadow-blue-500/25"
                   >
                     <Plus size={16} />
                     Add Property
@@ -1138,27 +1138,29 @@ function OwnerDashboard() {
 
               {/* Business Profile */}
 
-              <div className="mb-7 overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-r from-[#10243A] via-[#101C32] to-[#15152C] p-5 sm:p-6">
+              <div className="relative mb-7 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-white via-blue-50 to-sky-100 p-5 shadow-[0_8px_30px_rgba(37,99,235,0.045)] sm:p-6">
 
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="pointer-events-none absolute -right-10 -top-20 h-56 w-56 rounded-full bg-sky-200/40 blur-3xl" />
+
+                <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
                   <div>
 
                     <div className="mb-2 flex items-center gap-2">
 
-                      <ShieldCheck size={16} className="text-cyan-400" />
+                      <ShieldCheck size={16} className="text-blue-600" />
 
-                      <span className="text-[10px] font-bold tracking-[2px] text-cyan-300">
+                      <span className="text-[10px] font-bold tracking-[2px] text-blue-700">
                         BUSINESS PROFILE
                       </span>
 
                     </div>
 
-                    <h3 className="text-xl font-bold">
+                    <h3 className="text-xl font-bold text-slate-900">
                       {propertyName}
                     </h3>
 
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-500">
                       {owner?.city || "Location not available"}
                       {owner?.propertyType
                         ? ` • ${owner.propertyType}`
@@ -1172,7 +1174,7 @@ function OwnerDashboard() {
 
                   <Link
                     to="/owner/profile"
-                    className="flex w-fit items-center gap-2 rounded-lg border border-cyan-400/20 bg-cyan-400/10 px-4 py-2.5 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-400/20"
+                    className="flex w-fit items-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-xs font-semibold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50"
                   >
                     View Owner Profile
                     <ChevronRight size={15} />
@@ -1183,7 +1185,7 @@ function OwnerDashboard() {
 
               {/* Tenant Verification Code */}
 
-              <div className="mb-8 overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0D1423] p-5 sm:p-6">
+              <div className="mb-8 overflow-hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.045)] sm:p-6">
 
                 <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
@@ -1191,15 +1193,15 @@ function OwnerDashboard() {
 
                     <div className="mb-2 flex items-center gap-2">
 
-                      <ShieldCheck size={17} className="text-cyan-400" />
+                      <ShieldCheck size={17} className="text-blue-600" />
 
-                      <span className="text-[10px] font-bold tracking-[2px] text-cyan-300">
+                      <span className="text-[10px] font-bold tracking-[2px] text-blue-700">
                         TENANT VERIFICATION
                       </span>
 
                     </div>
 
-                    <h3 className="text-lg font-bold">
+                    <h3 className="text-lg font-bold text-slate-900">
                       Tenant Registration Code
                     </h3>
 
@@ -1216,7 +1218,7 @@ function OwnerDashboard() {
                       profileLoading ||
                       !owner?._id
                     }
-                    className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-xs font-bold text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-sky-500 px-5 py-3 text-xs font-bold text-white shadow-md shadow-blue-500/15 transition hover:-translate-y-0.5 hover:shadow-blue-500/25 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus size={16} />
 
@@ -1229,7 +1231,7 @@ function OwnerDashboard() {
 
                 {verificationCode && remainingSeconds > 0 && (
 
-                  <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.04] p-5">
+                  <div className="mt-6 rounded-xl border border-blue-100 bg-[#F4FAFF] p-5">
 
                     <p className="text-[10px] font-semibold tracking-[2px] text-slate-500">
                       YOUR VERIFICATION CODE
@@ -1242,7 +1244,7 @@ function OwnerDashboard() {
                         {verificationCode.split("").map((digit, index) => (
                           <div
                             key={index}
-                            className="flex h-12 w-10 items-center justify-center rounded-lg border border-cyan-400/20 bg-[#111A2B] text-xl font-bold text-cyan-300 sm:h-14 sm:w-12 sm:text-2xl"
+                            className="flex h-12 w-10 items-center justify-center rounded-lg border border-blue-100 bg-white text-xl font-bold text-blue-700 shadow-sm sm:h-14 sm:w-12 sm:text-2xl"
                           >
                             {digit}
                           </div>
@@ -1252,7 +1254,7 @@ function OwnerDashboard() {
 
                       <button
                         onClick={handleCopyCode}
-                        className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300"
+                        className="flex items-center gap-2 rounded-lg border border-blue-100 bg-white px-4 py-3 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-blue-300 hover:text-blue-700"
                       >
                         <Copy size={15} />
                         {copied ? "Copied!" : "Copy Code"}
@@ -1260,14 +1262,14 @@ function OwnerDashboard() {
 
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t border-blue-100 pt-4">
 
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <Clock size={15} className="text-orange-400" />
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <Clock size={15} className="text-orange-500" />
                         Expires in
                       </div>
 
-                      <span className="text-sm font-bold tabular-nums text-orange-400">
+                      <span className="text-sm font-bold tabular-nums text-orange-600">
 
                         {String(
                           Math.floor(remainingSeconds / 60)
@@ -1283,7 +1285,7 @@ function OwnerDashboard() {
 
                     </div>
 
-                    <p className="mt-3 text-[10px] text-slate-500">
+                    <p className="mt-3 text-[10px] text-slate-400">
                       This code can only be used within twenty minutes.
                     </p>
 
@@ -1291,13 +1293,13 @@ function OwnerDashboard() {
                 )}
 
                 {codeExpiresAt && remainingSeconds === 0 && (
-                  <p className="mt-5 text-xs text-orange-400">
+                  <p className="mt-5 rounded-lg border border-orange-100 bg-orange-50 px-4 py-3 text-xs text-orange-700">
                     Your previous verification code has expired. Generate a new code to continue.
                   </p>
                 )}
 
                 {codeError && (
-                  <p className="mt-4 text-xs text-red-400">
+                  <p className="mt-4 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-xs text-red-600">
                     {codeError}
                   </p>
                 )}
@@ -1315,7 +1317,7 @@ function OwnerDashboard() {
                   return (
                     <div
                       key={stat.title}
-                      className={`group rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 transition duration-300 hover:-translate-y-1 ${styles.glow}`}
+                      className={`group rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.035)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.08)] ${styles.glow}`}
                     >
 
                       <div className="mb-5 flex items-center justify-between">
@@ -1326,7 +1328,7 @@ function OwnerDashboard() {
                           <Icon size={21} />
                         </div>
 
-                        <button className="text-slate-600 hover:text-white">
+                        <button className="rounded-lg p-1 text-slate-300 transition hover:bg-blue-50 hover:text-blue-600">
                           <MoreHorizontal size={20} />
                         </button>
 
@@ -1336,7 +1338,7 @@ function OwnerDashboard() {
                         {stat.title}
                       </p>
 
-                      <h3 className="mt-2 text-2xl font-bold tracking-tight">
+                      <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
                         {stat.value}
                       </h3>
 
@@ -1345,20 +1347,20 @@ function OwnerDashboard() {
                         {stat.positive ? (
                           <TrendingUp
                             size={14}
-                            className="text-emerald-400"
+                            className="text-emerald-600"
                           />
                         ) : (
                           <TrendingDown
                             size={14}
-                            className="text-orange-400"
+                            className="text-orange-600"
                           />
                         )}
 
                         <span
                           className={`text-[11px] ${
                             stat.positive
-                              ? "text-emerald-400"
-                              : "text-orange-400"
+                              ? "text-emerald-600"
+                              : "text-orange-600"
                           }`}
                         >
                           {stat.change}
@@ -1377,12 +1379,12 @@ function OwnerDashboard() {
 
                 {/* Revenue Chart */}
 
-                <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6 xl:col-span-2">
+                <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.035)] sm:p-6 xl:col-span-2">
 
                   <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
 
                     <div>
-                      <h3 className="font-bold">
+                      <h3 className="font-bold text-slate-900">
                         Revenue Overview
                       </h3>
 
@@ -1391,7 +1393,7 @@ function OwnerDashboard() {
                       </p>
                     </div>
 
-                    <select className="rounded-lg border border-white/10 bg-[#111A2B] px-3 py-2 text-xs text-slate-300 outline-none">
+                    <select className="rounded-lg border border-blue-100 bg-[#F8FBFF] px-3 py-2 text-xs text-slate-600 outline-none transition focus:border-blue-300 focus:ring-2 focus:ring-blue-100">
                       <option>This Year</option>
                       <option>Last Year</option>
                     </select>
@@ -1406,11 +1408,11 @@ function OwnerDashboard() {
 
                     <div className="mt-1 flex items-end gap-3">
 
-                      <h2 className="text-3xl font-bold">
+                      <h2 className="text-3xl font-bold text-slate-900">
                         ₹8,45,000
                       </h2>
 
-                      <span className="mb-1 flex items-center gap-1 text-xs text-emerald-400">
+                      <span className="mb-1 flex items-center gap-1 text-xs text-emerald-600">
                         <ArrowUpRight size={14} />
                         12.8%
                       </span>
@@ -1433,16 +1435,16 @@ function OwnerDashboard() {
                             style={{
                               height: `${item.value}%`,
                             }}
-                            className="w-full rounded-t-md bg-gradient-to-t from-blue-600/60 to-cyan-400 transition-all duration-300 group-hover:from-blue-500 group-hover:to-cyan-300"
+                            className="w-full rounded-t-md bg-gradient-to-t from-blue-500 to-sky-300 transition-all duration-300 group-hover:from-blue-600 group-hover:to-sky-400"
                           />
 
-                          <div className="absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded bg-[#1B2940] px-2 py-1 text-[9px] group-hover:block">
+                          <div className="absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded-md border border-blue-100 bg-white px-2 py-1 text-[9px] text-blue-700 shadow-md group-hover:block">
                             {item.value}%
                           </div>
 
                         </div>
 
-                        <span className="text-[9px] text-slate-600 sm:text-[10px]">
+                        <span className="text-[9px] text-slate-400 sm:text-[10px]">
                           {item.month}
                         </span>
 
@@ -1453,7 +1455,7 @@ function OwnerDashboard() {
                   </div>
 
                   <div className="mt-5 flex items-center gap-2 text-[10px] text-slate-500">
-                    <span className="h-2 w-2 rounded-sm bg-cyan-400" />
+                    <span className="h-2 w-2 rounded-sm bg-sky-400" />
                     Revenue collected
                   </div>
 
@@ -1461,11 +1463,11 @@ function OwnerDashboard() {
 
                 {/* Occupancy */}
 
-                <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6">
+                <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.035)] sm:p-6">
 
                   <div className="mb-6">
 
-                    <h3 className="font-bold">
+                    <h3 className="font-bold text-slate-900">
                       Occupancy Overview
                     </h3>
 
@@ -1481,13 +1483,13 @@ function OwnerDashboard() {
                       className="relative flex h-44 w-44 items-center justify-center rounded-full"
                       style={{
                         background:
-                          "conic-gradient(#22d3ee 0% 86%, #263449 86% 100%)",
+                          "conic-gradient(#2563EB 0% 86%, #DBEAFE 86% 100%)",
                       }}
                     >
 
-                      <div className="absolute inset-3 flex flex-col items-center justify-center rounded-full bg-[#0D1423]">
+                      <div className="absolute inset-3 flex flex-col items-center justify-center rounded-full bg-white">
 
-                        <span className="text-4xl font-bold">
+                        <span className="text-4xl font-bold text-slate-900">
                           86%
                         </span>
 
@@ -1503,12 +1505,12 @@ function OwnerDashboard() {
 
                     <div className="flex items-center justify-between">
 
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
                         Occupied Beds
                       </div>
 
-                      <span className="text-sm font-semibold">
+                      <span className="text-sm font-semibold text-slate-800">
                         110
                       </span>
 
@@ -1516,24 +1518,24 @@ function OwnerDashboard() {
 
                     <div className="flex items-center justify-between">
 
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#263449]" />
+                      <div className="flex items-center gap-2 text-xs text-slate-500">
+                        <span className="h-2.5 w-2.5 rounded-full bg-blue-100" />
                         Vacant Beds
                       </div>
 
-                      <span className="text-sm font-semibold">
+                      <span className="text-sm font-semibold text-slate-800">
                         18
                       </span>
 
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/[0.07] pt-4">
+                    <div className="flex items-center justify-between border-t border-blue-100 pt-4">
 
                       <span className="text-xs text-slate-500">
                         Total Capacity
                       </span>
 
-                      <span className="text-sm font-bold">
+                      <span className="text-sm font-bold text-slate-900">
                         128 Beds
                       </span>
 
@@ -1550,13 +1552,13 @@ function OwnerDashboard() {
 
                 {/* Recent Payments */}
 
-                <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0D1423] xl:col-span-2">
+                <div className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_8px_30px_rgba(37,99,235,0.035)] xl:col-span-2">
 
-                  <div className="flex items-center justify-between border-b border-white/[0.07] p-5 sm:px-6">
+                  <div className="flex items-center justify-between border-b border-blue-100 p-5 sm:px-6">
 
                     <div>
 
-                      <h3 className="font-bold">
+                      <h3 className="font-bold text-slate-900">
                         Recent Payments
                       </h3>
 
@@ -1568,7 +1570,7 @@ function OwnerDashboard() {
 
                     <Link
                       to="/owner/payments"
-                      className="flex items-center gap-1 text-xs font-semibold text-cyan-400 hover:text-cyan-300"
+                      className="flex items-center gap-1 text-xs font-semibold text-blue-600 transition hover:text-blue-800"
                     >
                       View All
                       <ArrowUpRight size={14} />
@@ -1582,21 +1584,21 @@ function OwnerDashboard() {
 
                       <thead>
 
-                        <tr className="border-b border-white/[0.05] text-[10px] uppercase tracking-wider text-slate-600">
+                        <tr className="border-b border-blue-50 bg-[#F8FBFF] text-[10px] uppercase tracking-wider text-slate-400">
 
-                          <th className="px-6 py-4 font-medium">
+                          <th className="px-6 py-4 font-semibold">
                             Tenant
                           </th>
 
-                          <th className="px-4 py-4 font-medium">
+                          <th className="px-4 py-4 font-semibold">
                             Date
                           </th>
 
-                          <th className="px-4 py-4 font-medium">
+                          <th className="px-4 py-4 font-semibold">
                             Amount
                           </th>
 
-                          <th className="px-6 py-4 font-medium">
+                          <th className="px-6 py-4 font-semibold">
                             Status
                           </th>
 
@@ -1610,24 +1612,24 @@ function OwnerDashboard() {
 
                           <tr
                             key={payment.name}
-                            className="border-b border-white/[0.04] transition hover:bg-white/[0.02]"
+                            className="border-b border-blue-50 transition hover:bg-blue-50/40"
                           >
 
                             <td className="px-6 py-4">
 
                               <div className="flex items-center gap-3">
 
-                                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400/20 to-blue-500/20 text-xs font-bold text-cyan-300">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-xs font-bold text-blue-700">
                                   {payment.initials}
                                 </div>
 
                                 <div>
 
-                                  <p className="text-xs font-semibold">
+                                  <p className="text-xs font-semibold text-slate-800">
                                     {payment.name}
                                   </p>
 
-                                  <p className="mt-1 text-[10px] text-slate-600">
+                                  <p className="mt-1 text-[10px] text-slate-400">
                                     {payment.property}
                                   </p>
 
@@ -1641,7 +1643,7 @@ function OwnerDashboard() {
                               {payment.date}
                             </td>
 
-                            <td className="px-4 py-4 text-xs font-semibold">
+                            <td className="px-4 py-4 text-xs font-semibold text-slate-800">
                               {payment.amount}
                             </td>
 
@@ -1650,10 +1652,10 @@ function OwnerDashboard() {
                               <span
                                 className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${
                                   payment.status === "Paid"
-                                    ? "bg-emerald-400/10 text-emerald-400"
+                                    ? "bg-emerald-50 text-emerald-700"
                                     : payment.status === "Pending"
-                                      ? "bg-orange-400/10 text-orange-400"
-                                      : "bg-red-400/10 text-red-400"
+                                      ? "bg-orange-50 text-orange-700"
+                                      : "bg-red-50 text-red-600"
                                 }`}
                               >
                                 {payment.status}
@@ -1674,13 +1676,13 @@ function OwnerDashboard() {
 
                 {/* Recent Activity */}
 
-                <div className="rounded-2xl border border-white/[0.07] bg-[#0D1423] p-5 sm:p-6">
+                <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-[0_8px_30px_rgba(37,99,235,0.035)] sm:p-6">
 
                   <div className="mb-6 flex items-center justify-between">
 
                     <div>
 
-                      <h3 className="font-bold">
+                      <h3 className="font-bold text-slate-900">
                         Recent Activity
                       </h3>
 
@@ -1690,7 +1692,9 @@ function OwnerDashboard() {
 
                     </div>
 
-                    <Activity size={18} className="text-cyan-400" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                      <Activity size={18} />
+                    </div>
 
                   </div>
 
@@ -1712,24 +1716,24 @@ function OwnerDashboard() {
                             <div
                               className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                                 activity.color === "cyan"
-                                  ? "bg-cyan-400/10 text-cyan-400"
+                                  ? "bg-sky-50 text-sky-600"
                                   : activity.color === "green"
-                                    ? "bg-emerald-400/10 text-emerald-400"
-                                    : "bg-orange-400/10 text-orange-400"
+                                    ? "bg-emerald-50 text-emerald-600"
+                                    : "bg-orange-50 text-orange-600"
                               }`}
                             >
                               <Icon size={17} />
                             </div>
 
                             {index !== activities.length - 1 && (
-                              <div className="absolute left-1/2 top-10 h-8 w-px -translate-x-1/2 bg-white/10" />
+                              <div className="absolute left-1/2 top-10 h-8 w-px -translate-x-1/2 bg-blue-100" />
                             )}
 
                           </div>
 
                           <div className="min-w-0 flex-1">
 
-                            <p className="text-xs font-semibold">
+                            <p className="text-xs font-semibold text-slate-800">
                               {activity.title}
                             </p>
 
@@ -1737,7 +1741,7 @@ function OwnerDashboard() {
                               {activity.description}
                             </p>
 
-                            <p className="mt-2 flex items-center gap-1 text-[10px] text-slate-600">
+                            <p className="mt-2 flex items-center gap-1 text-[10px] text-slate-400">
                               <Clock size={11} />
                               {activity.time}
                             </p>
@@ -1754,7 +1758,7 @@ function OwnerDashboard() {
 
                   <Link
                     to="/owner/activity"
-                    className="mt-7 flex items-center justify-center gap-2 rounded-xl border border-white/10 py-3 text-xs font-semibold text-slate-400 transition hover:border-cyan-400/30 hover:text-cyan-400"
+                    className="mt-7 flex items-center justify-center gap-2 rounded-xl border border-blue-100 py-3 text-xs font-semibold text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                   >
                     View All Activity
                     <ChevronRight size={14} />
@@ -1766,14 +1770,14 @@ function OwnerDashboard() {
 
               {/* Footer */}
 
-              <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-white/[0.07] py-6 text-[10px] text-slate-600 sm:flex-row">
+              <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-blue-100 py-6 text-[10px] text-slate-400 sm:flex-row">
 
                 <p>
                   © {new Date().getFullYear()} PGManager. All rights reserved.
                 </p>
 
                 <p className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                   Secure Owner Console
                 </p>
 
@@ -1782,10 +1786,6 @@ function OwnerDashboard() {
             </>
 
           ) : (
-
-            // ==================================
-            // ALL OTHER OWNER PAGES
-            // ==================================
 
             <Outlet />
 

@@ -43,7 +43,6 @@ function OwnerRegister() {
     propertyCount >= 1 &&
     propertyCount <= 1000;
 
-  // Handle input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -74,7 +73,6 @@ function OwnerRegister() {
     setSuccessMessage("");
   };
 
-  // Validate form
   const validateForm = () => {
     const newErrors = {};
 
@@ -99,7 +97,12 @@ function OwnerRegister() {
       newErrors.pgName = "PG name must be between 2 and 100 characters.";
     }
 
-    const allowedPropertyTypes = ["Boys PG", "Girls PG", "Co-living", "Hostel"];
+    const allowedPropertyTypes = [
+      "Boys PG",
+      "Girls PG",
+      "Co-living",
+      "Hostel",
+    ];
 
     if (!allowedPropertyTypes.includes(formData.propertyType)) {
       newErrors.propertyType = "Please select a valid property type.";
@@ -142,7 +145,6 @@ function OwnerRegister() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Submit registration to Node.js API
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -182,26 +184,28 @@ function OwnerRegister() {
           headers: {
             "Content-Type": "application/json",
           },
-        },
+        }
       );
 
       if (response.data?.success) {
         setSuccessMessage(
           response.data.message ||
-            "Your owner account has been created successfully.",
+            "Your owner account has been created successfully."
         );
       } else {
-        setApiError(response.data?.message || "Unable to create your account.");
+        setApiError(
+          response.data?.message || "Unable to create your account."
+        );
       }
     } catch (error) {
       if (error.response) {
         setApiError(
           error.response.data?.message ||
-            "Registration failed. Please try again.",
+            "Registration failed. Please try again."
         );
       } else if (error.request) {
         setApiError(
-          "Unable to connect to the server. Please check your connection and try again.",
+          "Unable to connect to the server. Please check your connection and try again."
         );
       } else {
         setApiError(error.message || "Something went wrong.");
@@ -211,19 +215,20 @@ function OwnerRegister() {
     }
   };
 
-  // Neon Futuristic input styling
+  // Arctic Sky input styling
   const inputClass = (field) =>
-    `neon-input w-full rounded-xl border px-4 py-3 outline-none transition-all duration-300 ${
+    `arctic-input w-full rounded-xl border px-4 py-3.5 text-sm outline-none transition-all duration-300 ${
       errors[field]
-        ? "border-red-500/70 focus:ring-2 focus:ring-red-500/20"
-        : "border-slate-700 bg-[#101a30] hover:border-cyan-500/50 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+        ? "border-red-300 bg-red-50/50 focus:border-red-400 focus:ring-4 focus:ring-red-100"
+        : "border-slate-200 bg-white hover:border-blue-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
     }`;
 
-  const labelClass = "mb-2 block text-sm font-semibold text-slate-200";
+  const labelClass =
+    "mb-2 block text-sm font-semibold text-slate-700";
 
   const ErrorText = ({ name }) =>
     errors[name] ? (
-      <p className="mt-1.5 text-xs text-red-400" role="alert">
+      <p className="mt-1.5 text-xs font-medium text-red-500" role="alert">
         {errors[name]}
       </p>
     ) : null;
@@ -252,12 +257,12 @@ function OwnerRegister() {
   ];
 
   return (
-    <div className="owner-page relative min-h-screen overflow-hidden bg-[#070b18] px-4 py-8 sm:px-6 sm:py-10">
+    <div className="owner-page relative min-h-screen overflow-hidden bg-[#F4FAFF] px-4 py-8 sm:px-6 sm:py-10">
       <style>{`
         @keyframes fadeUp {
           from {
             opacity: 0;
-            transform: translateY(25px);
+            transform: translateY(20px);
           }
           to {
             opacity: 1;
@@ -273,7 +278,7 @@ function OwnerRegister() {
         @keyframes scaleIn {
           from {
             opacity: 0;
-            transform: scale(0.94);
+            transform: scale(0.97);
           }
           to {
             opacity: 1;
@@ -286,7 +291,7 @@ function OwnerRegister() {
             transform: translateY(0);
           }
           50% {
-            transform: translateY(-12px);
+            transform: translateY(-9px);
           }
         }
 
@@ -295,38 +300,23 @@ function OwnerRegister() {
             transform: translate(0, 0);
           }
           50% {
-            transform: translate(25px, -30px);
+            transform: translate(18px, -20px);
           }
         }
 
-        @keyframes pulseGlow {
+        @keyframes cloudDrift {
           0%, 100% {
-            opacity: 0.35;
-            transform: scale(1);
+            transform: translateX(0);
           }
           50% {
-            opacity: 0.7;
-            transform: scale(1.12);
-          }
-        }
-
-        @keyframes borderGlow {
-          0%, 100% {
-            box-shadow:
-              0 0 10px rgba(34, 211, 238, 0.08),
-              0 0 25px rgba(59, 130, 246, 0.04);
-          }
-          50% {
-            box-shadow:
-              0 0 20px rgba(34, 211, 238, 0.16),
-              0 0 45px rgba(59, 130, 246, 0.08);
+            transform: translateX(22px);
           }
         }
 
         @keyframes modalIn {
           from {
             opacity: 0;
-            transform: translateY(20px) scale(0.97);
+            transform: translateY(15px) scale(0.98);
           }
           to {
             opacity: 1;
@@ -335,100 +325,88 @@ function OwnerRegister() {
         }
 
         .animate-fade-up {
-          animation: fadeUp 0.7s ease-out both;
+          animation: fadeUp 0.65s ease-out both;
         }
 
         .animate-fade-in {
-          animation: fadeIn 0.35s ease-out both;
+          animation: fadeIn 0.3s ease-out both;
         }
 
         .animate-scale-in {
-          animation: scaleIn 0.55s ease-out both;
+          animation: scaleIn 0.5s ease-out both;
         }
 
         .animate-float {
-          animation: float 4s ease-in-out infinite;
+          animation: float 5s ease-in-out infinite;
         }
 
         .animate-float-slow {
-          animation: floatSlow 9s ease-in-out infinite;
+          animation: floatSlow 10s ease-in-out infinite;
         }
 
-        .animate-pulse-glow {
-          animation: pulseGlow 6s ease-in-out infinite;
-        }
-
-        .animate-border-glow {
-          animation: borderGlow 5s ease-in-out infinite;
+        .animate-cloud {
+          animation: cloudDrift 12s ease-in-out infinite;
         }
 
         .animate-modal {
           animation: modalIn 0.3s ease-out both;
         }
 
-        .neon-input {
-          background-color: #101a30 !important;
-          color: #ffffff !important;
-          color-scheme: dark;
-          caret-color: #22d3ee;
-          -webkit-text-fill-color: #ffffff !important;
+        .arctic-input {
+          color: #1e293b !important;
+          caret-color: #2563EB;
+          color-scheme: light;
+          -webkit-text-fill-color: #1e293b !important;
         }
 
-        .neon-input::placeholder {
-          color: #64748b !important;
-          -webkit-text-fill-color: #64748b !important;
+        .arctic-input::placeholder {
+          color: #94a3b8 !important;
+          -webkit-text-fill-color: #94a3b8 !important;
         }
 
-        .neon-input:focus {
-          box-shadow:
-            0 0 0 3px rgba(34, 211, 238, 0.12),
-            0 0 18px rgba(34, 211, 238, 0.12);
+        .arctic-input:focus {
+          box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.09);
         }
 
-        .neon-input:-webkit-autofill,
-        .neon-input:-webkit-autofill:hover,
-        .neon-input:-webkit-autofill:focus {
-          -webkit-text-fill-color: #ffffff !important;
-          -webkit-box-shadow: 0 0 0 1000px #101a30 inset !important;
+        .arctic-input:-webkit-autofill,
+        .arctic-input:-webkit-autofill:hover,
+        .arctic-input:-webkit-autofill:focus {
+          -webkit-text-fill-color: #1e293b !important;
+          -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
           transition: background-color 9999s ease-in-out 0s;
         }
 
-        .neon-card {
-          background: linear-gradient(
-            145deg,
-            rgba(17, 27, 49, 0.97),
-            rgba(10, 17, 34, 0.98)
-          );
-          border: 1px solid rgba(56, 189, 248, 0.22);
+        .arctic-card {
+          background: #ffffff;
+          border: 1px solid #e2efff;
           box-shadow:
-            0 25px 80px rgba(0, 0, 0, 0.4),
-            0 0 40px rgba(34, 211, 238, 0.06),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 20px 60px rgba(37, 99, 235, 0.055),
+            0 4px 16px rgba(56, 189, 248, 0.045);
         }
 
-        .neon-divider {
-          border-color: rgba(148, 163, 184, 0.13);
+        .arctic-grid {
+          background-image:
+            linear-gradient(rgba(96, 165, 250, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
+          background-size: 48px 48px;
         }
 
-        .neon-glow {
+        .arctic-glow {
           filter: blur(85px);
           pointer-events: none;
         }
 
-        .neon-grid {
-          background-image:
-            linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
-          background-size: 45px 45px;
+        .arctic-select option {
+          background: #ffffff;
+          color: #1e293b;
         }
 
-        .neon-select option {
-          background-color: #101a30;
-          color: #ffffff;
+        .arctic-checkbox {
+          accent-color: #2563EB;
         }
 
-        .neon-checkbox {
-          accent-color: #06b6d4;
+        .arctic-divider {
+          border-color: #e8f1fc;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -438,27 +416,29 @@ function OwnerRegister() {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
           }
         }
       `}</style>
 
-      {/* Futuristic Background */}
+      {/* Arctic Sky Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="neon-glow animate-pulse-glow absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-600/25" />
+        <div className="arctic-glow animate-float-slow absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-300/30" />
 
-        <div className="neon-glow animate-float-slow absolute -right-40 top-1/4 h-[500px] w-[500px] rounded-full bg-cyan-500/20" />
+        <div className="arctic-glow animate-cloud absolute -right-40 top-1/4 h-[500px] w-[500px] rounded-full bg-sky-300/30" />
 
-        <div className="neon-glow animate-pulse-glow absolute -bottom-48 left-1/4 h-[500px] w-[500px] rounded-full bg-purple-600/20" />
+        <div className="arctic-glow animate-float-slow absolute -bottom-48 left-1/4 h-[500px] w-[500px] rounded-full bg-indigo-200/30" />
 
-        <div className="neon-grid absolute inset-0 opacity-70" />
+        <div className="arctic-grid absolute inset-0 opacity-70" />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#070b18]/20 to-[#070b18]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#F4FAFF]/80" />
 
-        <div className="animate-float absolute left-[8%] top-[20%] h-3 w-3 rounded-full border border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.5)]" />
+        {/* Soft sky decorations */}
+        <div className="animate-float absolute left-[8%] top-[18%] h-3 w-3 rounded-full border border-blue-300/70 bg-white/70 shadow-[0_0_18px_rgba(96,165,250,0.35)]" />
 
-        <div className="animate-float-slow absolute right-[12%] top-[15%] h-5 w-5 rounded-full border border-purple-400/50 shadow-[0_0_15px_rgba(168,85,247,0.5)]" />
+        <div className="animate-float-slow absolute right-[12%] top-[15%] h-5 w-5 rounded-full border border-sky-300/70 bg-white/60" />
 
-        <div className="animate-float absolute bottom-[18%] right-[8%] h-3 w-3 rounded-full bg-cyan-400/40 shadow-[0_0_20px_rgba(34,211,238,0.7)]" />
+        <div className="animate-float absolute bottom-[18%] right-[8%] h-3 w-3 rounded-full bg-sky-300/70 shadow-[0_0_20px_rgba(56,189,248,0.4)]" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-3xl">
@@ -466,7 +446,7 @@ function OwnerRegister() {
         <div className="mb-7 animate-fade-in">
           <Link
             to="/get-started"
-            className="group inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-4 py-2.5 text-sm font-semibold text-slate-300 backdrop-blur-md transition duration-300 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-300"
+            className="group inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white/90 px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 hover:shadow-md"
           >
             <span className="transition-transform group-hover:-translate-x-1">
               ←
@@ -477,42 +457,42 @@ function OwnerRegister() {
 
         {/* Header */}
         <div className="mb-8 animate-fade-up text-center">
-          <div className="animate-float relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-cyan-300/40 bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-purple-600/30 text-4xl shadow-[0_0_35px_rgba(34,211,238,0.2)] backdrop-blur-xl">
+          <div className="animate-float relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-100 bg-gradient-to-br from-white via-blue-50 to-sky-100 text-4xl shadow-[0_12px_35px_rgba(37,99,235,0.12)]">
             🏢
-            <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-[#070b18] bg-cyan-400 shadow-[0_0_15px_#22d3ee]" />
+            <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.5)]" />
           </div>
 
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
             PGManager Registration
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Create Owner Account
           </h1>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-500">
             Register your PG or hostel and manage your properties from one
             powerful dashboard.
           </p>
         </div>
 
         {/* Form Card */}
-        <div className="neon-card animate-scale-in animate-border-glow rounded-3xl p-5 sm:p-8 md:p-10">
+        <div className="arctic-card animate-scale-in rounded-3xl p-5 sm:p-8 md:p-10">
           <form onSubmit={handleSubmit} noValidate>
             {/* Personal Information */}
             <div className="mb-8">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-xl shadow-[0_0_15px_rgba(34,211,238,0.08)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-xl text-blue-600">
                   👤
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-slate-800">
                     Personal Information
                   </h2>
 
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Your basic contact details
                   </p>
                 </div>
@@ -546,11 +526,13 @@ function OwnerRegister() {
                   </label>
 
                   <div
-                    className={`flex overflow-hidden rounded-xl border bg-[#101a30] transition-all focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-400/20 ${
-                      errors.mobile ? "border-red-500/70" : "border-slate-700"
+                    className={`flex overflow-hidden rounded-xl border bg-white transition-all focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100 ${
+                      errors.mobile
+                        ? "border-red-300"
+                        : "border-slate-200"
                     }`}
                   >
-                    <span className="flex items-center border-r border-slate-700 bg-slate-800/80 px-4 text-sm font-semibold text-cyan-300">
+                    <span className="flex items-center border-r border-blue-100 bg-blue-50/80 px-4 text-sm font-semibold text-blue-600">
                       +91
                     </span>
 
@@ -564,12 +546,12 @@ function OwnerRegister() {
                       maxLength={10}
                       value={formData.mobile}
                       onChange={handleChange}
-                      className="neon-input w-full px-4 py-3 outline-none"
+                      className="arctic-input w-full px-4 py-3.5 outline-none"
                       aria-invalid={!!errors.mobile}
                     />
 
                     {mobileValid && (
-                      <span className="flex items-center pr-4 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]">
+                      <span className="flex items-center pr-4 font-bold text-blue-500">
                         ✓
                       </span>
                     )}
@@ -578,13 +560,16 @@ function OwnerRegister() {
                   <div className="mt-1 flex justify-between text-xs">
                     <span
                       className={
-                        errors.mobile ? "text-red-400" : "text-slate-500"
+                        errors.mobile
+                          ? "text-red-500"
+                          : "text-slate-400"
                       }
                     >
-                      {errors.mobile || "Enter a valid 10-digit Indian number"}
+                      {errors.mobile ||
+                        "Enter a valid 10-digit Indian number"}
                     </span>
 
-                    <span className="text-slate-500">
+                    <span className="text-slate-400">
                       {formData.mobile.length}/10
                     </span>
                   </div>
@@ -592,21 +577,21 @@ function OwnerRegister() {
               </div>
             </div>
 
-            <div className="my-8 border-t neon-divider" />
+            <div className="my-8 border-t arctic-divider" />
 
             {/* Property Information */}
             <div className="mb-8">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-400/10 text-xl shadow-[0_0_15px_rgba(59,130,246,0.08)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-100 bg-sky-50 text-xl text-sky-600">
                   🏢
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-slate-800">
                     Property Information
                   </h2>
 
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Tell us about your PG or hostel business
                   </p>
                 </div>
@@ -642,7 +627,7 @@ function OwnerRegister() {
                     name="propertyType"
                     value={formData.propertyType}
                     onChange={handleChange}
-                    className={`${inputClass("propertyType")} neon-select`}
+                    className={`${inputClass("propertyType")} arctic-select`}
                   >
                     <option value="">Select property type</option>
                     <option value="Boys PG">Boys PG</option>
@@ -655,7 +640,10 @@ function OwnerRegister() {
                 </div>
 
                 <div>
-                  <label className={labelClass} htmlFor="numberOfProperties">
+                  <label
+                    className={labelClass}
+                    htmlFor="numberOfProperties"
+                  >
                     Number of Properties *
                   </label>
 
@@ -707,7 +695,7 @@ function OwnerRegister() {
                     maxLength={300}
                     value={formData.address}
                     onChange={handleChange}
-                    className={inputClass("address")}
+                    className={`${inputClass("address")} resize-y`}
                   />
 
                   <ErrorText name="address" />
@@ -715,21 +703,21 @@ function OwnerRegister() {
               </div>
             </div>
 
-            <div className="my-8 border-t neon-divider" />
+            <div className="my-8 border-t arctic-divider" />
 
             {/* Account Security */}
             <div className="mb-8">
               <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/20 bg-purple-400/10 text-xl shadow-[0_0_15px_rgba(168,85,247,0.08)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-xl text-indigo-600">
                   🔐
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-slate-800">
                     Account Security
                   </h2>
 
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-500">
                     Protect your account with a strong password
                   </p>
                 </div>
@@ -752,15 +740,27 @@ function OwnerRegister() {
                     className={inputClass("password")}
                   />
 
-                  <div className="mt-3 space-y-1.5 text-xs">
+                  <div className="mt-3 space-y-2 rounded-xl border border-blue-50 bg-[#F7FBFF] p-3 text-xs">
                     {passwordRules.map((rule) => (
                       <p
                         key={rule.label}
-                        className={
-                          rule.valid ? "text-cyan-400" : "text-slate-500"
-                        }
+                        className={`flex items-center gap-2 ${
+                          rule.valid
+                            ? "font-medium text-blue-600"
+                            : "text-slate-400"
+                        }`}
                       >
-                        {rule.valid ? "✓" : "○"} {rule.label}
+                        <span
+                          className={`flex h-4 w-4 items-center justify-center rounded-full ${
+                            rule.valid
+                              ? "bg-blue-100 text-blue-600"
+                              : "bg-slate-100 text-slate-400"
+                          }`}
+                        >
+                          {rule.valid ? "✓" : "○"}
+                        </span>
+
+                        {rule.label}
                       </p>
                     ))}
                   </div>
@@ -769,7 +769,10 @@ function OwnerRegister() {
                 </div>
 
                 <div>
-                  <label className={labelClass} htmlFor="confirmPassword">
+                  <label
+                    className={labelClass}
+                    htmlFor="confirmPassword"
+                  >
                     Confirm Password *
                   </label>
 
@@ -786,13 +789,13 @@ function OwnerRegister() {
 
                   {formData.confirmPassword.length > 0 && (
                     <p
-                      className={`mt-2 text-xs ${
-                        passwordsMatch ? "text-cyan-400" : "text-red-400"
+                      className={`mt-2 flex items-center gap-2 text-xs font-medium ${
+                        passwordsMatch
+                          ? "text-blue-600"
+                          : "text-red-500"
                       }`}
                     >
-                      {passwordsMatch
-                        ? "✓ Passwords match"
-                        : "Passwords do not match"}
+                      {passwordsMatch ? "✓ Passwords match" : "✕ Passwords do not match"}
                     </p>
                   )}
 
@@ -801,11 +804,11 @@ function OwnerRegister() {
               </div>
             </div>
 
-            <div className="my-8 border-t neon-divider" />
+            <div className="my-8 border-t arctic-divider" />
 
             {/* Terms and Conditions */}
             <div className="mb-6">
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-[#F7FBFF] p-4">
                 <input
                   id="agreeTerms"
                   type="checkbox"
@@ -818,18 +821,18 @@ function OwnerRegister() {
                       terms: "",
                     }));
                   }}
-                  className="neon-checkbox mt-1 h-4 w-4 cursor-pointer"
+                  className="arctic-checkbox mt-1 h-4 w-4 cursor-pointer"
                 />
 
                 <label
                   htmlFor="agreeTerms"
-                  className="text-sm leading-6 text-slate-400"
+                  className="text-sm leading-6 text-slate-600"
                 >
                   I have read and agree to the{" "}
                   <button
                     type="button"
                     onClick={() => setShowTerms(true)}
-                    className="font-semibold text-cyan-400 transition hover:text-purple-400 hover:underline"
+                    className="font-semibold text-blue-600 transition hover:text-sky-500 hover:underline"
                   >
                     Terms & Conditions
                   </button>
@@ -843,7 +846,7 @@ function OwnerRegister() {
             {/* API Error */}
             {apiError && (
               <div
-                className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300"
+                className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600"
                 role="alert"
               >
                 <div className="flex items-start gap-2">
@@ -856,7 +859,7 @@ function OwnerRegister() {
             {/* API Success */}
             {successMessage && (
               <div
-                className="mb-5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 p-4 text-sm text-cyan-300"
+                className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"
                 role="status"
               >
                 <div className="flex items-start gap-2">
@@ -870,7 +873,7 @@ function OwnerRegister() {
             <button
               type="submit"
               disabled={loading || !!successMessage}
-              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 px-6 py-4 font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#38BDF8] px-6 py-4 font-semibold text-white shadow-[0_8px_22px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(37,99,235,0.3)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
               <span className="absolute inset-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-[100%]" />
 
@@ -893,11 +896,11 @@ function OwnerRegister() {
               </span>
             </button>
 
-            <p className="mt-5 text-center text-sm text-slate-400">
+            <p className="mt-5 text-center text-sm text-slate-500">
               Already have an account?{" "}
               <Link
                 to="/login"
-                className="font-semibold text-cyan-400 transition hover:text-purple-400 hover:underline"
+                className="font-semibold text-blue-600 transition hover:text-sky-500 hover:underline"
               >
                 Login
               </Link>
@@ -905,7 +908,7 @@ function OwnerRegister() {
           </form>
         </div>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 text-center text-xs text-slate-400">
           Your information is used to create and manage your owner account.
         </p>
       </div>
@@ -913,7 +916,7 @@ function OwnerRegister() {
       {/* Terms and Conditions Modal */}
       {showTerms && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-sm animate-fade-in"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) {
               setShowTerms(false);
@@ -924,16 +927,19 @@ function OwnerRegister() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="terms-title"
-            className="animate-modal flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#101a30] shadow-[0_0_50px_rgba(34,211,238,0.12)]"
+            className="animate-modal flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_25px_80px_rgba(15,50,100,0.2)]"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-700 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-purple-500/10 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-blue-100 bg-gradient-to-r from-blue-50 via-white to-sky-50 px-6 py-5">
               <div>
-                <h2 id="terms-title" className="text-xl font-bold text-white">
+                <h2
+                  id="terms-title"
+                  className="text-xl font-bold text-slate-800"
+                >
                   Terms & Conditions
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-slate-500">
                   Please read these terms before registering.
                 </p>
               </div>
@@ -942,14 +948,14 @@ function OwnerRegister() {
                 type="button"
                 onClick={() => setShowTerms(false)}
                 aria-label="Close terms and conditions"
-                className="rounded-lg px-3 py-2 text-xl text-slate-400 transition hover:bg-slate-700 hover:text-cyan-300"
+                className="rounded-lg px-3 py-2 text-xl text-slate-400 transition hover:bg-blue-50 hover:text-blue-600"
               >
                 ×
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="overflow-y-auto px-6 py-5 text-sm leading-6 text-slate-300">
+            <div className="overflow-y-auto px-6 py-5 text-sm leading-6 text-slate-600">
               {[
                 [
                   "1. Account Registration",
@@ -981,13 +987,15 @@ function OwnerRegister() {
                 ],
               ].map(([heading, description]) => (
                 <section key={heading} className="mb-5">
-                  <h3 className="mb-1 font-bold text-cyan-300">{heading}</h3>
+                  <h3 className="mb-1 font-bold text-blue-700">
+                    {heading}
+                  </h3>
 
                   <p>{description}</p>
                 </section>
               ))}
 
-              <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4 text-xs leading-5 text-cyan-100">
+              <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-5 text-blue-800">
                 By accepting these terms, you confirm that the information you
                 provide is accurate and that you agree to use the platform
                 responsibly.
@@ -995,11 +1003,11 @@ function OwnerRegister() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-700 bg-[#0b1427] p-5 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-3 border-t border-blue-100 bg-[#F8FBFF] p-5 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() => setShowTerms(false)}
-                className="rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:bg-slate-800"
+                className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50"
               >
                 Close
               </button>
@@ -1016,7 +1024,7 @@ function OwnerRegister() {
 
                   setShowTerms(false);
                 }}
-                className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:from-cyan-400 hover:to-blue-500 hover:shadow-cyan-500/30"
+                className="rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200"
               >
                 I Agree
               </button>
